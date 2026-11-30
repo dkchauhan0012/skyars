@@ -1,0 +1,45 @@
+# Skyars
+
+> Skyars ("We Build Beyond the Bars") is a software, connected hardware (IoT), and workflow automation engineering studio based in Bhavnagar, Gujarat, India. Skyars partners directly with founders, growing businesses, and industrial operators to design, build, and hand over production web applications, cross-platform mobile apps, embedded microcontroller systems, and applied AI workflows.
+
+## Verified Company Facts
+- **Brand Name**: Skyars
+- **Tagline**: We Build Beyond the Bars
+- **Location**: Bhavnagar, Gujarat, India
+- **Primary Contact**: info@skyars.in
+- **Website**: https://skyars.in/
+- **Engagement Model**: Direct engineer-to-operator collaboration, milestone-based staging deliveries, and full source-code/firmware repository handover with zero vendor lock-in.
+
+## Canonical Pages
+- [Home](https://skyars.in/): Overview of Skyars engineering capabilities across web/mobile software, connected IoT hardware, and workflow automation.
+- [Services & Capabilities](https://skyars.in/services): Detailed deliverables, technology stacks, starting requirements, operational safeguards, and FAQs for Skyars' four core engineering disciplines.
+- [About & Engineering Process](https://skyars.in/about): Studio profile in Bhavnagar, core engineering principles, and the four-step delivery process (`https://skyars.in/about#process`).
+- [Careers & Internships](https://skyars.in/careers): Ongoing early-career engineering and practical internship application tracks in Bhavnagar across Full-Stack Web, Cross-Platform Mobile, IoT & Embedded Systems, and Python Automation.
+- [Start a Project Conversation](https://skyars.in/contact): Direct project scoping form and contact details (`info@skyars.in`).
+- [Privacy & Data Handling](https://skyars.in/privacy): Transparent disclosure of form data collection, `mailto:` vs webhook delivery, and transient server runtime memory.
+
+## Core Engineering Capabilities
+1. **Web & Mobile Product Engineering** (`https://skyars.in/services#web-mobile`)
+   - **Focus**: Custom web applications, customer portals, internal operations dashboards, and cross-platform iOS/Android apps.
+   - **Primary Stack**: React, TypeScript, React Native, Flutter, Node.js, PostgreSQL, REST & GraphQL APIs.
+   - **Best Suited For**: Founders launching a SaaS or marketplace product, and operations teams replacing manual spreadsheets or legacy tools.
+
+2. **Connected Hardware & IoT Systems** (`https://skyars.in/services#smart-iot`)
+   - **Focus**: Embedded microcontroller firmware, industrial sensor interfacing, device-to-cloud telemetry pipelines, enclosure CAD prototyping, and companion control apps.
+   - **Primary Stack**: ESP32, STM32 (C / C++), MQTT, Modbus, HTTP, BLE, Sensor Interfacing, Enclosure CAD Prototyping.
+   - **Best Suited For**: Industrial operators needing equipment or environmental telemetry, and hardware-enabled startups building connected devices.
+
+3. **Applied AI & Workflow Automation** (`https://skyars.in/services#ai-automation`)
+   - **Focus**: Document OCR and structured extraction pipelines, webhook orchestration, internal knowledge search, and bounded LLM utilities with audit logging and human-in-the-loop review.
+   - **Primary Stack**: Python, FastAPI, TypeScript, Document OCR & Parsing, Structured LLM Pipelines.
+   - **Best Suited For**: Teams processing high volumes of documents or repetitive multi-system data entry.
+
+4. **Product Scoping & Rapid Prototyping** (`https://skyars.in/services#mvp-scoping`)
+   - **Focus**: System architecture specifications, relational database schema design, functional MVPs, and production repository handover.
+   - **Best Suited For**: Early-stage founders validating product assumptions with real users before committing to a larger rollout.
+
+## Delivery Process
+1. **01 / Scope & Technical Discovery**: Written scope document, architecture outline, and milestone plan.
+2. **02 / System & Interface Design**: Approved data schema, screen layouts, and hardware/API integration specification.
+3. **03 / Iterative Engineering**: Tested application code, automated checks, and staging deployments.
+4. **04 / Launch & Clean Handover**: Production release, full Git repository ownership, and operational runbook.

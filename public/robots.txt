@@ -1,0 +1,44 @@
+# Skyars (https://skyars.in) — Search & AI Discovery Crawler Policy
+# Note: Per RFC 9309, named User-agent groups do not inherit rules from User-agent: *,
+# so Disallow: /api/ is explicitly declared in every group.
+
+# Google Search & Google AI Overviews / AI Mode
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+# Microsoft Bing Search & Copilot Discovery
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+# OpenAI ChatGPT Search Indexing (separate from model training)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+# User-Initiated ChatGPT Page Browsing
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+# Perplexity Search Indexing & User Citations
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+# OpenAI Model Training Crawler (kept separate from OAI-SearchBot; change Allow: / to Disallow: / if opting out of training while remaining in ChatGPT Search)
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+# Default Rule for All Other Standard Crawlers
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://skyars.in/sitemap.xml

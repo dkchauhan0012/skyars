@@ -1,356 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skyars | Elite Technology Agency</title>
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        obsidian: '#09090B',
-                        cyberPurple: '#A855F7',
-                        cosmicViolet: '#6366F1',
-                        mutedSlate: '#71717A',
-                        surface: 'rgba(255, 255, 255, 0.03)',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        syne: ['Outfit', 'sans-serif'],
-                    }
-                }
-            }
-        }
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skyars — Software, IoT &amp; Applied AI Engineering</title>
+    <meta name="description" content="Skyars builds custom web and mobile software, connected IoT hardware systems, and practical AI automation from Bhavnagar, Gujarat." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#050507" />
+    <link rel="canonical" href="https://skyars.in/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Skyars" />
+    <meta property="og:url" content="https://skyars.in/" />
+    <meta property="og:title" content="Skyars — Software, IoT &amp; Applied AI Engineering" />
+    <meta property="og:description" content="Skyars builds custom web and mobile software, connected IoT hardware systems, and practical AI automation from Bhavnagar, Gujarat." />
+    <meta property="og:image" content="https://skyars.in/og-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Skyars — Software, IoT and Applied AI Engineering in Bhavnagar, India" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Skyars — Software, IoT &amp; Applied AI Engineering" />
+    <meta name="twitter:description" content="Skyars builds custom web and mobile software, connected IoT hardware systems, and practical AI automation from Bhavnagar, Gujarat." />
+    <meta name="twitter:image" content="https://skyars.in/og-card.png" />
+    <meta name="twitter:image:alt" content="Skyars — Software, IoT and Applied AI Engineering in Bhavnagar, India" />
+
+    <!-- Two font families max: Space Grotesk (Display) and Plus Jakarta Sans (Body/UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Verified Schema.org Organization Structured Data -->
+    <script id="skyars-jsonld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://skyars.in/#organization",
+        "name": "Skyars",
+        "url": "https://skyars.in/",
+        "email": "info@skyars.in",
+        "slogan": "We Build Beyond the Bars",
+        "description": "Custom web and mobile software development, connected IoT hardware engineering, and workflow automation.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhavnagar",
+          "addressRegion": "Gujarat",
+          "addressCountry": "IN"
+        },
+        "knowsAbout": [
+          "Web Application Development",
+          "Mobile Application Development",
+          "Internet of Things (IoT) & Embedded Systems",
+          "AI & Workflow Automation"
+        ]
+      }
     </script>
-    <style>
-        body { background-color: #09090B; color: #FFFFFF; overflow-x: hidden; }
-        html { scroll-behavior: smooth; }
-        
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #09090B; }
-        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #A855F7; }
-
-        /* Hero Background Animations */
-        @keyframes floatOrb {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-30px) scale(1.05); }
-        }
-        .orb-1 { animation: floatOrb 8s ease-in-out infinite; }
-        .orb-2 { animation: floatOrb 10s ease-in-out infinite reverse; }
-        
-        #hero-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: auto; }
-        .hero-content { position: relative; z-index: 10; pointer-events: none; }
-        .hero-content a, .hero-content button { pointer-events: auto; }
-        
-        .nav-link.active { color: #FFFFFF; font-weight: 600; }
-        .nav-link.active::after { content: ''; display: block; width: 100%; height: 2px; background: #A855F7; margin-top: 4px; border-radius: 2px; }
-    </style>
-</head>
-<body class="selection:bg-cyberPurple selection:text-white">
-
-    <!-- Navbar -->
-    <header id="navbar" class="fixed top-0 w-full z-50 backdrop-blur-md border-b border-mutedSlate/10 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-2 hover:opacity-90 transition cursor-pointer">
-                <!-- Apni logo.png file public/assets/ folder me rakh dena -->
-                <img src="/logo.png" alt="Skyars Logo" class="h-10 w-auto object-contain" onerror="this.onerror=null; ">
-            </a>
-            
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-mutedSlate">
-                <a href="/" class="nav-link active hover:text-white transition cursor-pointer">Home</a>
-                <a href="/services" class="nav-link hover:text-white transition cursor-pointer">Services</a>
-                <a href="/about" class="nav-link hover:text-white transition cursor-pointer">About</a>
-                <a href="/careers" class="nav-link hover:text-white transition cursor-pointer">Careers</a>
-                <a href="/contact" class="nav-link hover:text-white transition cursor-pointer">Contact</a>
-            </nav>
-
-            <div class="hidden md:block">
-                <a href="/contact" class="px-5 py-2.5 rounded-lg bg-cyberPurple text-white font-semibold text-sm hover:bg-cyberPurple/90 transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer">
-                    Start a Project
-                </a>
-            </div>
-            
-            <!-- Mobile Menu Icon (Id added here) -->
-            <button id="mobile-menu-btn" class="md:hidden text-white p-2">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-            </button>
-        </div>
-        
-        <!-- Mobile Menu Dropdown (Added here) -->
-        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-obsidian/95 backdrop-blur-xl border-b border-mutedSlate/10 shadow-2xl transition-all">
-            <div class="flex flex-col px-6 py-6 space-y-4 text-center">
-                <a href="/" class="text-white font-semibold">Home</a>
-                <a href="/services" class="text-mutedSlate hover:text-white transition">Services</a>
-                <a href="/about" class="text-mutedSlate hover:text-white transition">About</a>
-                <a href="/careers" class="text-mutedSlate hover:text-white transition">Careers</a>
-                <a href="/contact" class="text-mutedSlate hover:text-white transition">Contact</a>
-                <a href="/contact" class="mt-4 px-5 py-3 rounded-lg bg-cyberPurple text-white font-semibold text-sm">Start a Project</a>
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <!-- Hero Section -->
-        <section class="relative h-screen flex items-center justify-center overflow-hidden w-full pt-20">
-            <!-- Background Orbs -->
-            <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-cyberPurple/20 rounded-full blur-[150px] orb-1 z-0"></div>
-            <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-cosmicViolet/20 rounded-full blur-[150px] orb-2 z-0"></div>
-            
-            <!-- Interactive Canvas -->
-            <canvas id="hero-canvas"></canvas>
-
-            <!-- Hero Text -->
-            <div class="hero-content max-w-5xl mx-auto px-6 text-center">
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold border border-cosmicViolet/30 bg-cosmicViolet/10 text-cyberPurple mb-8 font-syne uppercase tracking-widest">
-                    <span class="w-2 h-2 rounded-full bg-cyberPurple animate-pulse"></span>
-                    Innovation Driven Studio
-                </span>
-                
-                <h1 class="font-syne text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-                    We Build <br/>
-                    <span class="bg-gradient-to-r from-cyberPurple to-cosmicViolet bg-clip-text text-transparent">Beyond the Bars</span>
-                </h1>
-                
-                <p class="text-lg md:text-xl text-mutedSlate max-w-2xl mx-auto mb-10 leading-relaxed font-light">
-                    Elite Web, Smart IoT, and Enterprise AI solutions. We don't just write code; we engineer scalable digital ecosystems that dominate the future.
-                </p>
-
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
-                    <a href="/contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-cyberPurple text-white font-syne font-bold hover:bg-cyberPurple/90 transition-all duration-300 text-center text-sm tracking-wide">
-                        Start a Project
-                    </a>
-                    <a href="/services" class="w-full sm:w-auto px-8 py-4 rounded-xl border border-mutedSlate/20 hover:border-cosmicViolet/50 bg-white/5 text-white font-syne font-bold transition-all duration-300 text-center backdrop-blur-sm text-sm tracking-wide">
-                        Explore Services
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Core Pillars Overview -->
-        <section class="max-w-7xl mx-auto px-6 py-20 border-t border-mutedSlate/10 relative z-10 bg-obsidian">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="py-8">
-                    <div class="text-4xl mb-4">💻</div>
-                    <h3 class="font-syne text-xl font-bold mb-3 text-white">Digital Experiences</h3>
-                    <p class="text-mutedSlate text-sm leading-relaxed">High-performance custom web and mobile applications engineered for scale. From landing pages to complex SaaS architectures.</p>
-                </div>
-                <div class="py-8 md:border-l md:border-mutedSlate/10 md:pl-8">
-                    <div class="text-4xl mb-4">📡</div>
-                    <h3 class="font-syne text-xl font-bold mb-3 text-white">Smart Hardware</h3>
-                    <p class="text-mutedSlate text-sm leading-relaxed">Bridging the physical and digital world with robust IoT infrastructure. Embedded systems designed for real-world reliability.</p>
-                </div>
-                <div class="py-8 md:border-l md:border-mutedSlate/10 md:pl-8">
-                    <div class="text-4xl mb-4">🤖</div>
-                    <h3 class="font-syne text-xl font-bold mb-3 text-white">Intelligent Systems</h3>
-                    <p class="text-mutedSlate text-sm leading-relaxed">AI and smart automation tailored to modernize your enterprise operations. Automate the mundane, focus on growth.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Why Choose Us Section -->
-        <section class="max-w-7xl mx-auto px-6 py-24">
-            <div class="text-center mb-16">
-                <h2 class="font-syne text-3xl md:text-4xl font-bold mb-4">Why Partner With Skyars?</h2>
-                <p class="text-mutedSlate max-w-2xl mx-auto">We bridge the gap between complex engineering and practical business growth.</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Reason 1 -->
-                <div class="p-8 rounded-2xl bg-surface border border-mutedSlate/10 hover:border-cyberPurple/30 transition-colors">
-                    <div class="w-12 h-12 rounded-xl bg-cyberPurple/10 flex items-center justify-center text-cyberPurple mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                    </div>
-                    <h3 class="font-syne text-xl font-bold mb-3 text-white">Rapid Execution</h3>
-                    <p class="text-mutedSlate text-sm leading-relaxed">We move fast without breaking things. From MVP to scaling enterprise platforms, our agile workflow ensures you hit the market sooner.</p>
-                </div>
-
-                <!-- Reason 2 -->
-                <div class="p-8 rounded-2xl bg-surface border border-mutedSlate/10 hover:border-cosmicViolet/30 transition-colors">
-                    <div class="w-12 h-12 rounded-xl bg-cosmicViolet/10 flex items-center justify-center text-cosmicViolet mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                    </div>
-                    <h3 class="font-syne text-xl font-bold mb-3 text-white">Bulletproof Security</h3>
-                    <p class="text-mutedSlate text-sm leading-relaxed">Your data is an asset. We build with security-first architecture, ensuring your applications and IoT networks are protected against modern threats.</p>
-                </div>
-
-                <!-- Reason 3 -->
-                <div class="p-8 rounded-2xl bg-surface border border-mutedSlate/10 hover:border-cyberPurple/30 transition-colors">
-                    <div class="w-12 h-12 rounded-xl bg-cyberPurple/10 flex items-center justify-center text-cyberPurple mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-                    </div>
-                    <h3 class="font-syne text-xl font-bold mb-3 text-white">Product Mindset</h3>
-                    <p class="text-mutedSlate text-sm leading-relaxed">We don't just code specs. As founders of our own SaaS products, we bring business logic, UX understanding, and growth strategies to your project.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Banner -->
-        <section class="max-w-7xl mx-auto px-6 pb-24">
-            <div class="p-12 md:p-16 rounded-3xl bg-gradient-to-r from-surface to-cyberPurple/10 border border-mutedSlate/10 text-center flex flex-col items-center">
-                <h2 class="font-syne text-3xl md:text-5xl font-bold mb-6">Ready to engineer your next big idea?</h2>
-                <p class="text-mutedSlate mb-8 max-w-xl text-lg">Let's discuss how our elite team can bring your vision to reality with scalable, future-proof technology.</p>
-                <a href="/contact" class="px-8 py-4 rounded-xl bg-white text-obsidian font-syne font-bold hover:bg-gray-200 transition-colors text-sm tracking-wide">
-                    Talk to our Experts
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-mutedSlate/10 bg-obsidian py-12">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="text-center md:text-left">
-                <a href="/" class="flex justify-center md:justify-start items-center gap-2 hover:opacity-90 transition cursor-pointer">
-                    <img src="/logo.png" alt="Skyars Logo" class="h-10 w-auto object-contain" onerror="this.onerror=null; ">
-                </a>
-                <p class="text-sm text-mutedSlate mt-2">Bhavnagar, Gujarat</p>
-            </div>
-            
-            <div class="flex space-x-6">
-                <a href="/services" class="text-sm text-mutedSlate hover:text-white transition">Services</a>
-                <a href="/about" class="text-sm text-mutedSlate hover:text-white transition">About</a>
-                <a href="/careers" class="text-sm text-mutedSlate hover:text-white transition">Careers</a>
-            </div>
-
-            <div class="flex flex-col items-center md:items-end gap-4">
-                <div class="flex space-x-4">
-                    <!-- LinkedIn -->
-                    <a href="https://www.linkedin.com/company/skyars.in/" target="_blank" class="text-mutedSlate hover:text-cyberPurple transition-colors">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                    </a>
-                    <!-- Instagram -->
-                    <a href="https://instagram.com/theskyars" target="_blank" class="text-mutedSlate hover:text-cyberPurple transition-colors">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </a>
-                </div>
-                <p class="text-sm text-mutedSlate">&copy; 2026 Skyars. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile Menu Toggle (Added here)
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Navbar blur effect on scroll
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('bg-obsidian/80');
-            } else {
-                navbar.classList.remove('bg-obsidian/80');
-            }
-        });
-
-        // Interactive Canvas Particles (Isolated logic)
-        const canvas = document.getElementById('hero-canvas');
-        const ctx = canvas.getContext('2d');
-        let particlesArray = [];
-        let mouse = { x: null, y: null, radius: 150 };
-
-        window.addEventListener('mousemove', (event) => {
-            mouse.x = event.x;
-            mouse.y = event.y;
-        });
-
-        window.addEventListener('mouseout', () => {
-            mouse.x = undefined;
-            mouse.y = undefined;
-        });
-
-        function initCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            particlesArray = [];
-            let numberOfParticles = (canvas.height * canvas.width) / 15000;
-            if (numberOfParticles > 150) numberOfParticles = 150;
-
-            for (let i = 0; i < numberOfParticles; i++) {
-                let size = (Math.random() * 2) + 1;
-                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
-                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
-                let directionX = (Math.random() * 1) - 0.5;
-                let directionY = (Math.random() * 1) - 0.5;
-                let color = '#A855F7'; // Cyber Purple
-                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
-            }
-        }
-
-        class Particle {
-            constructor(x, y, directionX, directionY, size, color) {
-                this.x = x; this.y = y; this.directionX = directionX; this.directionY = directionY; this.size = size; this.color = color;
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-                ctx.fillStyle = this.color;
-                ctx.fill();
-            }
-            update() {
-                if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
-                if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
-
-                let dx = mouse.x - this.x;
-                let dy = mouse.y - this.y;
-                let distance = Math.sqrt(dx*dx + dy*dy);
-                
-                if (distance < mouse.radius) {
-                    this.x += dx * 0.01;
-                    this.y += dy * 0.01;
-                }
-
-                this.x += this.directionX;
-                this.y += this.directionY;
-                this.draw();
-            }
-        }
-
-        function connect() {
-            for (let a = 0; a < particlesArray.length; a++) {
-                for (let b = a; b < particlesArray.length; b++) {
-                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) + 
-                                   ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
-                    
-                    if (distance < (canvas.width/10) * (canvas.height/10)) {
-                        let opacityValue = 1 - (distance/20000);
-                        ctx.strokeStyle = `rgba(99, 102, 241, ${opacityValue})`;
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-        }
-
-        function animate() {
-            requestAnimationFrame(animate);
-            ctx.clearRect(0, 0, innerWidth, innerHeight);
-            for (let i = 0; i < particlesArray.length; i++) particlesArray[i].update();
-            connect();
-        }
-
-        window.addEventListener('resize', () => {
-            canvas.width = innerWidth;
-            canvas.height = innerHeight;
-            initCanvas();
-        });
-
-        initCanvas();
-        animate();
-    </script>
-</body>
+  </head>
+  <body class="bg-[#050507] text-[#F5F3FA] antialiased selection:bg-[#8B5CF6]/35 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
