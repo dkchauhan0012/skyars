@@ -17,6 +17,7 @@ import {
   NAV_ITEMS,
   PAGE_METADATA,
   SERVICES,
+  getPageMetadataForHostname,
 } from '../content/site.ts';
 import { resolveRouteLocation } from '../router/Router.tsx';
 import {
@@ -138,7 +139,7 @@ test('filterCareerOpenings filters by category accurately', () => {
 
 test('isValidHttpUrl accepts only http and https URLs', () => {
   assert.equal(isValidHttpUrl('https://github.com/skyars'), true);
-  assert.equal(isValidHttpUrl('http://skyars.in'), true);
+  assert.equal(isValidHttpUrl('http://skyars.com'), true);
   assert.equal(isValidHttpUrl('javascript:alert(1)'), false);
   assert.equal(isValidHttpUrl('not-a-url'), false);
 });
@@ -184,8 +185,8 @@ test('PAGE_METADATA and NAV_ITEMS define unique SEO titles, descriptions, canoni
       assert.equal(meta.canonicalUrl, '', '404 route must not declare a canonicalUrl');
     } else {
       assert.ok(
-        meta.canonicalUrl.startsWith('https://skyars.in/'),
-        `Expected canonicalUrl starting with https://skyars.in/ for ${r}`
+        meta.canonicalUrl.startsWith('https://skyars.com/'),
+        `Expected canonicalUrl starting with https://skyars.com/ for ${r}`
       );
     }
     titles.add(meta.title);
@@ -195,6 +196,19 @@ test('PAGE_METADATA and NAV_ITEMS define unique SEO titles, descriptions, canoni
   assert.equal(titles.size, routes.length, 'Every route must have a unique page title');
   assert.equal(descriptions.size, routes.length, 'Every route must have a unique meta description');
   assert.equal(PAGE_METADATA['/404'].robots, 'noindex, nofollow');
+  assert.equal(
+    getPageMetadataForHostname(PAGE_METADATA['/services'], 'skyars.com').canonicalUrl,
+    'https://skyars.com/services'
+  );
+  assert.equal(
+    getPageMetadataForHostname(PAGE_METADATA['/services'], 'www.skyars.com').canonicalUrl,
+    'https://skyars.com/services'
+  );
+  assert.equal(
+    getPageMetadataForHostname(PAGE_METADATA['/services'], 'untrusted.example').canonicalUrl,
+    'https://skyars.com/services'
+  );
+  assert.equal(getPageMetadataForHostname(PAGE_METADATA['/404'], 'skyars.com').canonicalUrl, '');
   assert.equal(NAV_ITEMS.length, 5);
   assert.equal(SERVICES.length, 4);
   assert.ok(ENGINEERING_FAQS.length >= 5);
@@ -244,7 +258,7 @@ test('buildRouteStructuredData and injectRouteHeadAndBodyHtml emit valid route-s
     '<h1>Practical engineering across software, hardware, and automation.</h1>'
   );
   assert.ok(injectedServicesHtml.includes('<title>Services &amp; Capabilities — Skyars Engineering</title>'));
-  assert.ok(injectedServicesHtml.includes('<link rel="canonical" href="https://skyars.in/services" />'));
+  assert.ok(injectedServicesHtml.includes('<link rel="canonical" href="https://skyars.com/services" />'));
   assert.ok(injectedServicesHtml.includes('<div id="root"><h1>Practical engineering across software, hardware, and automation.</h1></div>'));
 
   // Verify 404 injected HTML strips <link rel="canonical"> and og:url so it never canonicalizes to "/"
@@ -252,7 +266,7 @@ test('buildRouteStructuredData and injectRouteHeadAndBodyHtml emit valid route-s
     indexTemplate,
     PAGE_METADATA['/404'],
     '/404',
-    '<h1>This route does not exist on skyars.in.</h1>'
+    '<h1>This route does not exist on skyars.com.</h1>'
   );
   assert.equal(injected404Html.includes('rel="canonical"'), false);
   assert.equal(injected404Html.includes('property="og:url"'), false);
@@ -398,27 +412,25 @@ test('Production SVG assets, three-color tokens (#050507, #8B5CF6, #7386D4), sit
 
   // Verify sitemap.xml and robots.txt list all 6 indexable multi-page routes and explicit crawler rules
   const sitemapXml = fs.readFileSync(path.join(rootDir, 'public/sitemap.xml'), 'utf8');
-  for (const url of [
-    'https://skyars.in/',
-    'https://skyars.in/services',
-    'https://skyars.in/about',
-    'https://skyars.in/careers',
-    'https://skyars.in/contact',
-    'https://skyars.in/privacy',
-  ]) {
-    assert.ok(sitemapXml.includes(`<loc>${url}</loc>`), `sitemap.xml must include ${url}`);
+  const sitemapPaths = ['/', '/services', '/about', '/careers', '/contact', '/privacy'];
+  for (const routePath of sitemapPaths) {
+    const canonicalUrl = `https://skyars.com${routePath}`;
+    assert.ok(sitemapXml.includes(`<loc>${canonicalUrl}</loc>`), `sitemap.xml must include ${canonicalUrl}`);
   }
+  assert.equal(sitemapXml.includes('https://skyars.in/'), false);
+  assert.equal(fs.existsSync(path.join(rootDir, 'public/sitemap-skyars-com.xml')), false);
 
   const robotsTxt = fs.readFileSync(path.join(rootDir, 'public/robots.txt'), 'utf8');
-  assert.ok(robotsTxt.includes('Sitemap: https://skyars.in/sitemap.xml'));
+  assert.ok(robotsTxt.includes('Sitemap: https://skyars.com/sitemap.xml'));
+  assert.equal(robotsTxt.includes('skyars.in/sitemap'), false);
   for (const agent of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'GPTBot']) {
     assert.ok(robotsTxt.includes(`User-agent: ${agent}`), `robots.txt must configure ${agent}`);
   }
 
   const llmsTxt = fs.readFileSync(path.join(rootDir, 'public/llms.txt'), 'utf8');
   assert.ok(llmsTxt.includes('# Skyars'));
-  assert.ok(llmsTxt.includes('https://skyars.in/services'));
-  assert.ok(llmsTxt.includes('https://skyars.in/privacy'));
+  assert.ok(llmsTxt.includes('https://skyars.com/services'));
+  assert.ok(llmsTxt.includes('https://skyars.com/privacy'));
   assert.ok(llmsTxt.includes('info@skyars.in'));
 
   // Verify public/og-card.png exists, has a genuine PNG signature, and measures 1200x630
@@ -440,9 +452,9 @@ test('Production SVG assets, three-color tokens (#050507, #8B5CF6, #7386D4), sit
     'Official brand lockup PNG must exist'
   );
 
-  // Verify index.html references https://skyars.in/og-card.png, has valid JSON-LD, and no .md files exist in public/
+  // Verify index.html references https://skyars.com/og-card.png, has valid JSON-LD, and no .md files exist in public/
   const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-  assert.ok(indexHtml.includes('content="https://skyars.in/og-card.png"'));
+  assert.ok(indexHtml.includes('content="https://skyars.com/og-card.png"'));
   assert.ok(indexHtml.includes('property="og:image:type" content="image/png"'));
 
   const jsonLdMatch = indexHtml.match(

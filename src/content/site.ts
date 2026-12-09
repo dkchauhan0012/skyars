@@ -67,8 +67,8 @@ export interface CareerOpening {
 export const SITE_META = {
   brandName: 'Skyars',
   tagline: 'We Build Beyond the Bars',
-  domain: 'skyars.in',
-  baseUrl: 'https://skyars.in',
+  domain: 'skyars.com',
+  baseUrl: 'https://skyars.com',
   email: 'info@skyars.in',
   location: 'Bhavnagar, Gujarat, India',
   heroHeadline: 'Software, connected hardware, and workflow systems built around your business.',
@@ -90,7 +90,7 @@ export const PAGE_METADATA: Record<AppRoutePath | '/404', PageMetaConfig> = {
     title: 'Skyars — Software, IoT & Applied AI Engineering',
     description:
       'Skyars builds custom web and mobile software, connected IoT hardware systems, and practical AI automation from Bhavnagar, Gujarat.',
-    canonicalUrl: 'https://skyars.in/',
+    canonicalUrl: 'https://skyars.com/',
     robots: 'index, follow',
   },
   '/services': {
@@ -98,7 +98,7 @@ export const PAGE_METADATA: Record<AppRoutePath | '/404', PageMetaConfig> = {
     title: 'Services & Capabilities — Skyars Engineering',
     description:
       'Explore Skyars engineering capabilities across web and mobile product development, connected IoT hardware systems, applied AI workflow automation, and rapid MVP scoping.',
-    canonicalUrl: 'https://skyars.in/services',
+    canonicalUrl: 'https://skyars.com/services',
     robots: 'index, follow',
   },
   '/about': {
@@ -106,7 +106,7 @@ export const PAGE_METADATA: Record<AppRoutePath | '/404', PageMetaConfig> = {
     title: 'About & Engineering Process — Skyars',
     description:
       'Learn how Skyars architects software, APIs, and embedded hardware under one roof in Bhavnagar, Gujarat—from technical discovery to clean production handover.',
-    canonicalUrl: 'https://skyars.in/about',
+    canonicalUrl: 'https://skyars.com/about',
     robots: 'index, follow',
   },
   '/careers': {
@@ -114,7 +114,7 @@ export const PAGE_METADATA: Record<AppRoutePath | '/404', PageMetaConfig> = {
     title: 'Careers & Engineering Internships — Skyars',
     description:
       'Join Skyars in Bhavnagar, Gujarat. View ongoing software, mobile, embedded IoT, and Python automation application tracks for early-career engineers and interns.',
-    canonicalUrl: 'https://skyars.in/careers',
+    canonicalUrl: 'https://skyars.com/careers',
     robots: 'index, follow',
   },
   '/contact': {
@@ -122,26 +122,45 @@ export const PAGE_METADATA: Record<AppRoutePath | '/404', PageMetaConfig> = {
     title: 'Start a Project Conversation — Skyars',
     description:
       'Discuss your web application, mobile product, connected IoT hardware, or workflow automation project with the Skyars engineering team in Bhavnagar.',
-    canonicalUrl: 'https://skyars.in/contact',
+    canonicalUrl: 'https://skyars.com/contact',
     robots: 'index, follow',
   },
   '/privacy': {
     path: '/privacy',
     title: 'Privacy & Data Handling — Skyars',
     description:
-      'Review how Skyars handles project inquiry and career application submissions, email forwarding, transient runtime validation, and visitor privacy on skyars.in.',
-    canonicalUrl: 'https://skyars.in/privacy',
+      'Review how Skyars handles project inquiry and career application submissions, email forwarding, transient runtime validation, and visitor privacy on skyars.com.',
+    canonicalUrl: 'https://skyars.com/privacy',
     robots: 'index, follow',
   },
   '/404': {
     path: '/404',
     title: 'Page Not Found (404) — Skyars',
     description:
-      'The requested route could not be found on skyars.in. Return to the Skyars homepage, services, or project inquiry page.',
+      'The requested route could not be found on skyars.com. Return to the Skyars homepage, services, or project inquiry page.',
     canonicalUrl: '',
     robots: 'noindex, nofollow',
   },
 };
+
+/**
+ * Return route metadata with a self-referencing canonical for the requested
+ * Skyars domain. The .com hostname is the canonical domain; legacy .in hosts
+ * are expected to redirect permanently at the server/deployment layer.
+ */
+export function getPageMetadataForHostname(
+  meta: PageMetaConfig,
+  _hostname: string | undefined
+): PageMetaConfig {
+  if (!meta.canonicalUrl) return meta;
+
+  const canonicalUrl = new URL(meta.canonicalUrl);
+
+  return {
+    ...meta,
+    canonicalUrl: `${SITE_META.baseUrl}${canonicalUrl.pathname}`,
+  };
+}
 
 export const SERVICES: readonly ServiceOffering[] = [
   {

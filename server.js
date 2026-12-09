@@ -1,7 +1,12 @@
 var __defProp = Object.defineProperty;
 var __getOwnPropNames = Object.getOwnPropertyNames;
-var __esm = (fn, res) => function __init() {
-  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+var __esm = (fn, res, err) => function __init() {
+  if (err) throw err[0];
+  try {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  } catch (e) {
+    throw err = [e], e;
+  }
 };
 var __export = (target, all) => {
   for (var name in all)
@@ -1191,8 +1196,8 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 var SITE_META = {
   brandName: "Skyars",
   tagline: "We Build Beyond the Bars",
-  domain: "skyars.in",
-  baseUrl: "https://skyars.in",
+  domain: "skyars.com",
+  baseUrl: "https://skyars.com",
   email: "info@skyars.in",
   location: "Bhavnagar, Gujarat, India",
   heroHeadline: "Software, connected hardware, and workflow systems built around your business.",
@@ -1210,52 +1215,60 @@ var PAGE_METADATA = {
     path: "/",
     title: "Skyars \u2014 Software, IoT & Applied AI Engineering",
     description: "Skyars builds custom web and mobile software, connected IoT hardware systems, and practical AI automation from Bhavnagar, Gujarat.",
-    canonicalUrl: "https://skyars.in/",
+    canonicalUrl: "https://skyars.com/",
     robots: "index, follow"
   },
   "/services": {
     path: "/services",
     title: "Services & Capabilities \u2014 Skyars Engineering",
     description: "Explore Skyars engineering capabilities across web and mobile product development, connected IoT hardware systems, applied AI workflow automation, and rapid MVP scoping.",
-    canonicalUrl: "https://skyars.in/services",
+    canonicalUrl: "https://skyars.com/services",
     robots: "index, follow"
   },
   "/about": {
     path: "/about",
     title: "About & Engineering Process \u2014 Skyars",
     description: "Learn how Skyars architects software, APIs, and embedded hardware under one roof in Bhavnagar, Gujarat\u2014from technical discovery to clean production handover.",
-    canonicalUrl: "https://skyars.in/about",
+    canonicalUrl: "https://skyars.com/about",
     robots: "index, follow"
   },
   "/careers": {
     path: "/careers",
     title: "Careers & Engineering Internships \u2014 Skyars",
     description: "Join Skyars in Bhavnagar, Gujarat. View ongoing software, mobile, embedded IoT, and Python automation application tracks for early-career engineers and interns.",
-    canonicalUrl: "https://skyars.in/careers",
+    canonicalUrl: "https://skyars.com/careers",
     robots: "index, follow"
   },
   "/contact": {
     path: "/contact",
     title: "Start a Project Conversation \u2014 Skyars",
     description: "Discuss your web application, mobile product, connected IoT hardware, or workflow automation project with the Skyars engineering team in Bhavnagar.",
-    canonicalUrl: "https://skyars.in/contact",
+    canonicalUrl: "https://skyars.com/contact",
     robots: "index, follow"
   },
   "/privacy": {
     path: "/privacy",
     title: "Privacy & Data Handling \u2014 Skyars",
-    description: "Review how Skyars handles project inquiry and career application submissions, email forwarding, transient runtime validation, and visitor privacy on skyars.in.",
-    canonicalUrl: "https://skyars.in/privacy",
+    description: "Review how Skyars handles project inquiry and career application submissions, email forwarding, transient runtime validation, and visitor privacy on skyars.com.",
+    canonicalUrl: "https://skyars.com/privacy",
     robots: "index, follow"
   },
   "/404": {
     path: "/404",
     title: "Page Not Found (404) \u2014 Skyars",
-    description: "The requested route could not be found on skyars.in. Return to the Skyars homepage, services, or project inquiry page.",
+    description: "The requested route could not be found on skyars.com. Return to the Skyars homepage, services, or project inquiry page.",
     canonicalUrl: "",
     robots: "noindex, nofollow"
   }
 };
+function getPageMetadataForHostname(meta, _hostname) {
+  if (!meta.canonicalUrl) return meta;
+  const canonicalUrl = new URL(meta.canonicalUrl);
+  return {
+    ...meta,
+    canonicalUrl: `${SITE_META.baseUrl}${canonicalUrl.pathname}`
+  };
+}
 var SERVICES = [
   {
     id: "web-mobile",
@@ -1483,11 +1496,12 @@ import {
 
 // src/seo/structuredData.ts
 var ORG_ID = `${SITE_META.baseUrl}/#organization`;
-var WEBSITE_ID = `${SITE_META.baseUrl}/#website`;
 function escapeHtmlAttribute(value) {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 function buildRouteStructuredData(routeKey, meta) {
+  const siteOrigin = meta.canonicalUrl ? new URL(meta.canonicalUrl).origin : SITE_META.baseUrl;
+  const websiteId = `${siteOrigin}/#website`;
   const organizationNode = {
     "@type": "Organization",
     "@id": ORG_ID,
@@ -1534,8 +1548,8 @@ function buildRouteStructuredData(routeKey, meta) {
   };
   const websiteNode = {
     "@type": "WebSite",
-    "@id": WEBSITE_ID,
-    url: `${SITE_META.baseUrl}/`,
+    "@id": websiteId,
+    url: `${siteOrigin}/`,
     name: SITE_META.brandName,
     description: SITE_META.heroSubheadline,
     publisher: {
@@ -1559,7 +1573,7 @@ function buildRouteStructuredData(routeKey, meta) {
     name: meta.title,
     description: meta.description,
     isPartOf: {
-      "@id": WEBSITE_ID
+      "@id": websiteId
     },
     about: {
       "@id": ORG_ID
@@ -1579,7 +1593,7 @@ function buildRouteStructuredData(routeKey, meta) {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: `${SITE_META.baseUrl}/`
+          item: `${siteOrigin}/`
         },
         {
           "@type": "ListItem",
@@ -1594,11 +1608,11 @@ function buildRouteStructuredData(routeKey, meta) {
     for (const service of SERVICES) {
       graph.push({
         "@type": "Service",
-        "@id": `${SITE_META.baseUrl}/services#${service.id}`,
+        "@id": `${siteOrigin}/services#${service.id}`,
         name: service.title,
         serviceType: service.serviceAreaOption,
         description: `${service.summary} ${service.benefit}`,
-        url: `${SITE_META.baseUrl}/services#${service.id}`,
+        url: `${siteOrigin}/services#${service.id}`,
         provider: {
           "@id": ORG_ID
         },
@@ -1742,7 +1756,11 @@ function resolveRouteLocation(rawPathname, rawSearch = "", rawHash = "") {
 }
 function applyDocumentMetadata(meta, routeKey = meta.path) {
   if (typeof document === "undefined") return;
-  document.title = meta.title;
+  const routeMeta = getPageMetadataForHostname(
+    meta,
+    typeof window === "undefined" ? void 0 : window.location.hostname
+  );
+  document.title = routeMeta.title;
   const setMetaContent = (selector, attrName, attrValue, content) => {
     let el = document.head.querySelector(selector);
     if (!el) {
@@ -1752,25 +1770,25 @@ function applyDocumentMetadata(meta, routeKey = meta.path) {
     }
     el.setAttribute("content", content);
   };
-  setMetaContent('meta[name="description"]', "name", "description", meta.description);
-  setMetaContent('meta[property="og:title"]', "property", "og:title", meta.title);
-  setMetaContent('meta[property="og:description"]', "property", "og:description", meta.description);
-  setMetaContent('meta[name="twitter:title"]', "name", "twitter:title", meta.title);
-  setMetaContent('meta[name="twitter:description"]', "name", "twitter:description", meta.description);
-  setMetaContent('meta[name="robots"]', "name", "robots", meta.robots ?? "index, follow");
+  setMetaContent('meta[name="description"]', "name", "description", routeMeta.description);
+  setMetaContent('meta[property="og:title"]', "property", "og:title", routeMeta.title);
+  setMetaContent('meta[property="og:description"]', "property", "og:description", routeMeta.description);
+  setMetaContent('meta[name="twitter:title"]', "name", "twitter:title", routeMeta.title);
+  setMetaContent('meta[name="twitter:description"]', "name", "twitter:description", routeMeta.description);
+  setMetaContent('meta[name="robots"]', "name", "robots", routeMeta.robots ?? "index, follow");
   let canonicalEl = document.head.querySelector('link[rel="canonical"]');
   const ogUrlEl = document.head.querySelector('meta[property="og:url"]');
-  if (routeKey === "/404" || !meta.canonicalUrl) {
+  if (routeKey === "/404" || !routeMeta.canonicalUrl) {
     canonicalEl?.remove();
     ogUrlEl?.remove();
   } else {
-    setMetaContent('meta[property="og:url"]', "property", "og:url", meta.canonicalUrl);
+    setMetaContent('meta[property="og:url"]', "property", "og:url", routeMeta.canonicalUrl);
     if (!canonicalEl) {
       canonicalEl = document.createElement("link");
       canonicalEl.setAttribute("rel", "canonical");
       document.head.appendChild(canonicalEl);
     }
-    canonicalEl.setAttribute("href", meta.canonicalUrl);
+    canonicalEl.setAttribute("href", routeMeta.canonicalUrl);
   }
   let jsonLdEl = document.head.querySelector(
     'script#skyars-jsonld, script[type="application/ld+json"]'
@@ -1781,7 +1799,7 @@ function applyDocumentMetadata(meta, routeKey = meta.path) {
     jsonLdEl.type = "application/ld+json";
     document.head.appendChild(jsonLdEl);
   }
-  jsonLdEl.textContent = JSON.stringify(buildRouteStructuredData(routeKey, meta));
+  jsonLdEl.textContent = JSON.stringify(buildRouteStructuredData(routeKey, routeMeta));
 }
 var RouterContext = createContext(null);
 function readInitialLocation(initialUrl) {
@@ -2217,11 +2235,11 @@ var Footer = () => {
             /* @__PURE__ */ jsx5("li", { children: /* @__PURE__ */ jsx5(
               "a",
               {
-                href: "https://skyars.in",
+                href: "https://skyars.com",
                 target: "_blank",
                 rel: "noopener noreferrer",
                 className: "hover:text-[var(--color-text)] transition-colors duration-150",
-                children: "skyars.in"
+                children: "skyars.com"
               }
             ) })
           ] })
@@ -5043,7 +5061,7 @@ var PRIVACY_SECTIONS = [
   {
     code: "04",
     title: "Cookies, Trackers & Third-Party Requests",
-    body: "Skyars does not run advertising networks, behavioral tracking pixels, third-party analytics scripts, or marketing cookies on skyars.in. Your browser makes standard web requests to load typography from Google Fonts (fonts.googleapis.com and fonts.gstatic.com)."
+    body: "Skyars does not run advertising networks, behavioral tracking pixels, third-party analytics scripts, or marketing cookies on skyars.com. Your browser makes standard web requests to load typography from Google Fonts (fonts.googleapis.com and fonts.gstatic.com)."
   },
   {
     code: "05",
@@ -5222,9 +5240,10 @@ function registerHtmlRouteHandler(app, options = {}) {
           }
         })
       );
+      const routeMeta = getPageMetadataForHostname(resolved.meta, req.hostname);
       const finalHtml = injectRouteHeadAndBodyHtml(
         templateHtml,
-        resolved.meta,
+        routeMeta,
         resolved.routeKey,
         renderedAppHtml
       );
@@ -5252,6 +5271,14 @@ function createApp(options = {}) {
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
     res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     res.setHeader("X-DNS-Prefetch-Control", "on");
+    next();
+  });
+  app.use((req, res, next) => {
+    const hostname = req.hostname.toLowerCase().replace(/\.$/, "");
+    if (hostname === "skyars.in" || hostname === "www.skyars.in" || hostname === "www.skyars.com") {
+      res.redirect(301, `https://skyars.com${req.originalUrl}`);
+      return;
+    }
     next();
   });
   app.use(express.json({ limit: "32kb" }));

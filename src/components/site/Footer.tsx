@@ -112,12 +112,12 @@ export const Footer: React.FC = () => {
               <li>{SITE_META.location}</li>
               <li>
                 <a
-                  href="https://skyars.in"
+                  href="https://skyars.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[var(--color-text)] transition-colors duration-150"
                 >
-                  skyars.in
+                  skyars.com
                 </a>
               </li>
             </ul>

@@ -1,7 +1,7 @@
 # Skyars Design System & Multi-Page Architecture (`DESIGN.md`)
 
 ## 1. Creative Thesis: "Flightline Fidelity / Night Signal + Aether Iris"
-Skyars (`skyars.in`) is an independent software, mobile, applied AI, and connected hardware (IoT) engineering studio based in Bhavnagar, Gujarat, India (*"We Build Beyond the Bars"*).
+Skyars (`skyars.com`) is an independent software, mobile, applied AI, and connected hardware (IoT) engineering studio based in Bhavnagar, Gujarat, India (*"We Build Beyond the Bars").
 The visual system treats the website like a precision-machined aerospace/industrial instrument: deep AMOLED-black surfaces, high-contrast porcelain typography, single-pixel structural hairlines, and a refined three-color identity pairing **AMOLED Black (`#050507`)**, **Brand Purple (`#8B5CF6`)**, and **Aether Iris (`#7386D4`)**.
 
 ---
@@ -13,7 +13,7 @@ The website is architected as a production-grade multi-page application with fiv
 | :--- | :--- | :--- |
 | `/` | `HomePage` | Hero with Three.js + canonical 2D SVG Flightline stage, Capability Signature Strip (`01`–`04`), Signal Interlude (`01 Interfaces` &rarr; `02 Intelligence` &rarr; `03 Connected Devices`), 2&times;2 Capabilities Architecture Overview, and Studio/Delivery Gateway. |
 | `/services` | `ServicesPage` | Dedicated technical capabilities page detailing all 4 core disciplines, architectural layers, primary technical stacks, deliverables, typical engagement scope, and pre-scoped `/contact?service=...` links. |
-| `/about` | `AboutPage` | Company story, Studio Profile (`skyars.in`), Engineering Principles (`01`–`03`), and the 4-step Delivery Process (`#process`, also reachable via `/process`). |
+| `/about` | `AboutPage` | Company story, Studio Profile (`skyars.com`), Engineering Principles (`01`–`03`), and the 4-step Delivery Process (`#process`, also reachable via `/process`). |
 | `/careers` | `CareersPage` | Early-career engineering & practical internships in Bhavnagar with discipline filter bar (`All`, `Software`, `Hardware & IoT`, `AI & Automation`), `?track=` pre-selection, and the `/api/applications` submission flow. |
 | `/contact` | `ContactPage` | Direct contact details (`info@skyars.in` + clipboard copy), Bhavnagar location, and the `/api/inquiries` project inquiry form with `?service=` query parameter pre-selection. |
 | `/404` | `NotFoundPage` | Designed 404 route (`noindex, nofollow`) with recovery links to `/`, `/services`, `/about`, `/careers`, and `/contact`. |
@@ -64,7 +64,7 @@ The website is architected as a production-grade multi-page application with fiv
 
 ## 6. Accessibility, Routing & SEO Hygiene
 - **Route Metadata Synchronization (`applyDocumentMetadata`)**: Every route updates `document.title`, `<meta name="description">`, `<link rel="canonical">`, `og:title`, `og:description`, `og:url`, `twitter:title`, `twitter:description`, and `<meta name="robots">` (`index, follow` on canonical routes; `noindex, nofollow` on `/404`).
-- **Sitemap & Crawlability**: `public/sitemap.xml` and `public/robots.txt` list all 5 canonical routes on `https://skyars.in`.
+- **Sitemap & Crawlability**: `public/sitemap.xml` lists all 6 canonical `skyars.com` routes and `public/robots.txt` advertises that sitemap. SSR and client route metadata emit `skyars.com` canonicals, including requests that arrive on a legacy hostname.
 - **Contrast Ratios (WCAG AA Verified)**:
   - `#F5F2FA` on `#050507`: `18.1:1`
   - `#B7B0C7` on `#050507`: `9.4:1`

@@ -9,7 +9,6 @@ import {
 export type StructuredRouteKey = AppRoutePath | '/404';
 
 const ORG_ID = `${SITE_META.baseUrl}/#organization`;
-const WEBSITE_ID = `${SITE_META.baseUrl}/#website`;
 
 function escapeHtmlAttribute(value: string): string {
   return value
@@ -20,6 +19,8 @@ function escapeHtmlAttribute(value: string): string {
 }
 
 export function buildRouteStructuredData(routeKey: StructuredRouteKey, meta: PageMetaConfig): Record<string, unknown> {
+  const siteOrigin = meta.canonicalUrl ? new URL(meta.canonicalUrl).origin : SITE_META.baseUrl;
+  const websiteId = `${siteOrigin}/#website`;
   const organizationNode = {
     '@type': 'Organization',
     '@id': ORG_ID,
@@ -68,8 +69,8 @@ export function buildRouteStructuredData(routeKey: StructuredRouteKey, meta: Pag
 
   const websiteNode = {
     '@type': 'WebSite',
-    '@id': WEBSITE_ID,
-    url: `${SITE_META.baseUrl}/`,
+    '@id': websiteId,
+    url: `${siteOrigin}/`,
     name: SITE_META.brandName,
     description: SITE_META.heroSubheadline,
     publisher: {
@@ -102,7 +103,7 @@ export function buildRouteStructuredData(routeKey: StructuredRouteKey, meta: Pag
     name: meta.title,
     description: meta.description,
     isPartOf: {
-      '@id': WEBSITE_ID,
+      '@id': websiteId,
     },
     about: {
       '@id': ORG_ID,
@@ -129,7 +130,7 @@ export function buildRouteStructuredData(routeKey: StructuredRouteKey, meta: Pag
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: `${SITE_META.baseUrl}/`,
+          item: `${siteOrigin}/`,
         },
         {
           '@type': 'ListItem',
@@ -146,11 +147,11 @@ export function buildRouteStructuredData(routeKey: StructuredRouteKey, meta: Pag
     for (const service of SERVICES) {
       graph.push({
         '@type': 'Service',
-        '@id': `${SITE_META.baseUrl}/services#${service.id}`,
+        '@id': `${siteOrigin}/services#${service.id}`,
         name: service.title,
         serviceType: service.serviceAreaOption,
         description: `${service.summary} ${service.benefit}`,
-        url: `${SITE_META.baseUrl}/services#${service.id}`,
+        url: `${siteOrigin}/services#${service.id}`,
         provider: {
           '@id': ORG_ID,
         },

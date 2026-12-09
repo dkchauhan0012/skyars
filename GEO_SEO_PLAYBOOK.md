@@ -1,6 +1,6 @@
 # Skyars — Technical SEO & Generative Engine Optimization (GEO) Playbook
 
-This document provides the operational runbook, search-engine submission steps, entity-authority checklist, editorial expansion plan, and 25-prompt GEO evaluation framework for `https://skyars.in`.
+This document provides the operational runbook, search-engine submission steps, entity-authority checklist, editorial expansion plan, and 25-prompt GEO evaluation framework for the primary domain `https://skyars.com`.
 
 ---
 
@@ -9,18 +9,18 @@ This document provides the operational runbook, search-engine submission steps, 
 > **Discovery vs. Indexing Note**: Submitting XML sitemaps, configuring `robots.txt`, publishing `llms.txt`, and pinging IndexNow help search and AI crawlers discover canonical URLs and content updates promptly; they do **not** guarantee indexing, ranking, or AI citations, which depend on content quality, crawl demand, and off-site authority.
 
 ### A. Google Search Console (GSC)
-1. **Verify Domain Ownership**:
-   - Add `skyars.in` as a **Domain property** in [Google Search Console](https://search.google.com/search-console) using DNS TXT verification at your domain registrar.
+1. **Verify the Primary Domain**:
+   - Add `skyars.com` as a **Domain property** in [Google Search Console](https://search.google.com/search-console), verifying it with its DNS TXT record at the domain registrar. Keep the old `skyars.in` property available temporarily to monitor migration and redirect coverage.
 2. **Submit Sitemap**:
-   - Navigate to **Sitemaps** and submit `https://skyars.in/sitemap.xml`.
+   - Submit `https://skyars.com/sitemap.xml` under the `skyars.com` property.
 3. **Inspect Core Routes**:
    - Run **URL Inspection** on each canonical route and click **Request Indexing**:
-     - `https://skyars.in/`
-     - `https://skyars.in/services`
-     - `https://skyars.in/about`
-     - `https://skyars.in/careers`
-     - `https://skyars.in/contact`
-     - `https://skyars.in/privacy`
+      - Inspect each of the six canonical routes on `skyars.com` (for example, `https://skyars.com/`).
+     - `https://skyars.com/services`
+     - `https://skyars.com/about`
+     - `https://skyars.com/careers`
+     - `https://skyars.com/contact`
+     - `https://skyars.com/privacy`
 4. **Verify Structured Data**:
    - Confirm that Google detects `Organization`, `WebSite`, `WebPage` (`AboutPage`, `ContactPage`), `BreadcrumbList`, and `Service` structured data with zero critical warnings.
    - *Note on Schema Scope*: `Organization` is used rather than `LocalBusiness`/`ProfessionalService` because a public customer-facing street address and phone number are not published on-site. Similarly, visible on-page FAQs on `/services` and `/contact` are structured for human clarity and AI passage retrieval, without claiming Google `FAQPage` rich-result eligibility (which Google restricts to authoritative government and health websites).
@@ -31,20 +31,23 @@ This document provides the operational runbook, search-engine submission steps, 
 1. **Import or Verify Site**:
    - Sign into [Bing Webmaster Tools](https://www.bing.com/webmasters) and import directly from Google Search Console or verify via DNS TXT record.
 2. **Submit Sitemap**:
-   - Submit `https://skyars.in/sitemap.xml`.
+   - Verify `skyars.com` in Bing Webmaster Tools and submit `https://skyars.com/sitemap.xml`.
 3. **Enable IndexNow (Recommended for Crawl Freshness Notification)**:
    - Follow the [IndexNow Documentation](https://www.indexnow.org/documentation) to generate a 32-character hexadecimal key (e.g. `<your-key>`).
    - Host the key file at `public/<your-key>.txt` containing `<your-key>`.
    - Whenever canonical pages are updated, notify participating search engines:
      ```bash
-     curl -s "https://api.indexnow.org/indexnow?url=https://skyars.in/services&key=<your-key>"
+     curl -s "https://api.indexnow.org/indexnow?url=https://skyars.com/services&key=<your-key>"
      ```
 
 ---
 
 ## 2. Crawler Policy & AI Discovery Governance (`public/robots.txt`)
 
-`public/robots.txt` is configured with explicit per-agent rules (repeating `Disallow: /api/` in each block per RFC 9309). Official crawler documentation:
+`public/robots.txt` is configured with explicit per-agent rules (repeating `Disallow: /api/` in each block per RFC 9309) and advertises the primary-domain sitemap. Configure the old `skyars.in` host to permanently redirect to the matching `skyars.com` URL at the hosting or DNS edge layer; verify that HTTPS, paths, and query strings are preserved. Official crawler documentation:
+
+> `skyars.com` is the primary domain. The legacy `.in` hostname should redirect to the matching `.com` page so search engines and visitors converge on one URL; update Search Console and external business profiles to the new primary domain.
+
 - **OpenAI Crawlers**: [OpenAI Bots Documentation](https://developers.openai.com/api/docs/bots)
 - **Perplexity Crawlers**: [Perplexity Bots Guide](https://docs.perplexity.ai/guides/bots)
 
@@ -67,15 +70,15 @@ AI engines and search algorithms cross-check on-site claims against independent 
 - **Brand Name**: `Skyars`
 - **Tagline**: `We Build Beyond the Bars`
 - **Location**: `Bhavnagar, Gujarat, India`
-- **Website**: `https://skyars.in`
+- **Website**: `https://skyars.com`
 - **Email**: `info@skyars.in`
 
 1. **Google Business Profile (GBP) — Eligibility Verification Required**:
    - **Owner Action**: Verify whether Skyars operates a staffed physical office in Bhavnagar that receives clients in person or qualifies as a verified service-area business under Google Business Profile guidelines. If eligible, claim/verify the profile with primary category **Software Company**. Only upgrade on-site Schema from `Organization` to `ProfessionalService` / `LocalBusiness` after a verified street address and telephone number are published on-site.
 2. **Official LinkedIn Company Page**:
-   - Use the canonical description from `public/llms.txt`, link `https://skyars.in`, and list Bhavnagar, Gujarat as headquarters.
+   - Use the canonical description from `public/llms.txt`, link `https://skyars.com`, and list Bhavnagar, Gujarat as headquarters.
 3. **Official GitHub Organization**:
-   - Publish open-source utility libraries, ESP32/STM32 starter templates, or FastAPI/React architectural boilerplates linked back to `https://skyars.in`.
+   - Publish open-source utility libraries, ESP32/STM32 starter templates, or FastAPI/React architectural boilerplates linked back to `https://skyars.com`.
 4. **Update `sameAs` in `src/seo/structuredData.ts`**:
    - Once the official LinkedIn and GitHub URLs are live, add a `sameAs: ["https://www.linkedin.com/company/...", "https://github.com/..."]` array to `organizationNode` in `src/seo/structuredData.ts`. (Never add unverified or placeholder URLs.)
 
@@ -101,7 +104,7 @@ Recommended initial technical guides:
 Track visibility, citation accuracy, and link attribution monthly across **Google Search**, **Google AI Overviews / AI Mode**, **ChatGPT Search**, **Perplexity**, and **Bing Copilot**:
 
 ### A. Brand & Entity Queries (1–5)
-1. *"What is Skyars (skyars.in) and what engineering services do they provide?"*
+1. *"What is Skyars (skyars.com) and what engineering services do they provide?"*
 2. *"Where is Skyars located and how can I contact their engineering team?"*
 3. *"Does Skyars build both software and embedded IoT hardware?"*
 4. *"What engineering internships or early-career tracks are available at Skyars in Bhavnagar?"*

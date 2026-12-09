@@ -1,4 +1,4 @@
-# Skyars (https://skyars.in) — Search & AI Discovery Crawler Policy
+# Skyars (https://skyars.com) — Search & AI Discovery Crawler Policy
 # Note: Per RFC 9309, named User-agent groups do not inherit rules from User-agent: *,
 # so Disallow: /api/ is explicitly declared in every group.
 
@@ -41,4 +41,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://skyars.in/sitemap.xml
+Sitemap: https://skyars.com/sitemap.xml

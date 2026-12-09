@@ -8,6 +8,7 @@ import React, {
 } from 'react';
 import {
   PAGE_METADATA,
+  getPageMetadataForHostname,
   type AppRoutePath,
   type PageMetaConfig,
 } from '../content/site';
@@ -124,7 +125,12 @@ export function resolveRouteLocation(
 export function applyDocumentMetadata(meta: PageMetaConfig, routeKey: ResolvedRouteKey = meta.path): void {
   if (typeof document === 'undefined') return;
 
-  document.title = meta.title;
+  const routeMeta = getPageMetadataForHostname(
+    meta,
+    typeof window === 'undefined' ? undefined : window.location.hostname
+  );
+
+  document.title = routeMeta.title;
 
   const setMetaContent = (selector: string, attrName: 'name' | 'property', attrValue: string, content: string) => {
     let el = document.head.querySelector<HTMLMetaElement>(selector);
@@ -136,27 +142,27 @@ export function applyDocumentMetadata(meta: PageMetaConfig, routeKey: ResolvedRo
     el.setAttribute('content', content);
   };
 
-  setMetaContent('meta[name="description"]', 'name', 'description', meta.description);
-  setMetaContent('meta[property="og:title"]', 'property', 'og:title', meta.title);
-  setMetaContent('meta[property="og:description"]', 'property', 'og:description', meta.description);
-  setMetaContent('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
-  setMetaContent('meta[name="twitter:description"]', 'name', 'twitter:description', meta.description);
-  setMetaContent('meta[name="robots"]', 'name', 'robots', meta.robots ?? 'index, follow');
+  setMetaContent('meta[name="description"]', 'name', 'description', routeMeta.description);
+  setMetaContent('meta[property="og:title"]', 'property', 'og:title', routeMeta.title);
+  setMetaContent('meta[property="og:description"]', 'property', 'og:description', routeMeta.description);
+  setMetaContent('meta[name="twitter:title"]', 'name', 'twitter:title', routeMeta.title);
+  setMetaContent('meta[name="twitter:description"]', 'name', 'twitter:description', routeMeta.description);
+  setMetaContent('meta[name="robots"]', 'name', 'robots', routeMeta.robots ?? 'index, follow');
 
   let canonicalEl = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   const ogUrlEl = document.head.querySelector<HTMLMetaElement>('meta[property="og:url"]');
 
-  if (routeKey === '/404' || !meta.canonicalUrl) {
+  if (routeKey === '/404' || !routeMeta.canonicalUrl) {
     canonicalEl?.remove();
     ogUrlEl?.remove();
   } else {
-    setMetaContent('meta[property="og:url"]', 'property', 'og:url', meta.canonicalUrl);
+    setMetaContent('meta[property="og:url"]', 'property', 'og:url', routeMeta.canonicalUrl);
     if (!canonicalEl) {
       canonicalEl = document.createElement('link');
       canonicalEl.setAttribute('rel', 'canonical');
       document.head.appendChild(canonicalEl);
     }
-    canonicalEl.setAttribute('href', meta.canonicalUrl);
+    canonicalEl.setAttribute('href', routeMeta.canonicalUrl);
   }
 
   let jsonLdEl = document.head.querySelector<HTMLScriptElement>(
@@ -168,7 +174,7 @@ export function applyDocumentMetadata(meta: PageMetaConfig, routeKey: ResolvedRo
     jsonLdEl.type = 'application/ld+json';
     document.head.appendChild(jsonLdEl);
   }
-  jsonLdEl.textContent = JSON.stringify(buildRouteStructuredData(routeKey, meta));
+  jsonLdEl.textContent = JSON.stringify(buildRouteStructuredData(routeKey, routeMeta));
 }
 
 const RouterContext = createContext<RouterContextValue | null>(null);

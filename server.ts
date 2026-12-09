@@ -7,6 +7,7 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './src/App.tsx';
 import { resolveRouteLocation } from './src/router/Router.tsx';
+import { getPageMetadataForHostname } from './src/content/site.ts';
 import { injectRouteHeadAndBodyHtml } from './src/seo/structuredData.ts';
 import {
   validateProjectInquiry,
@@ -92,9 +93,10 @@ export function registerHtmlRouteHandler(
         })
       );
 
+      const routeMeta = getPageMetadataForHostname(resolved.meta, req.hostname);
       const finalHtml = injectRouteHeadAndBodyHtml(
         templateHtml,
-        resolved.meta,
+        routeMeta,
         resolved.routeKey,
         renderedAppHtml
       );
@@ -148,6 +150,16 @@ export function createApp(options: ServerOptions = {}): {
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     res.setHeader('X-DNS-Prefetch-Control', 'on');
+    next();
+  });
+
+  // Permanently consolidate the legacy .in domain and www alias on the primary .com origin.
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    const hostname = req.hostname.toLowerCase().replace(/\.$/, '');
+    if (hostname === 'skyars.in' || hostname === 'www.skyars.in' || hostname === 'www.skyars.com') {
+      res.redirect(301, `https://skyars.com${req.originalUrl}`);
+      return;
+    }
     next();
   });
 

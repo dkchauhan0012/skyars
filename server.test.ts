@@ -246,43 +246,43 @@ test('GET /api/health returns minimal status without leaking internal configurat
 });
 
 test('Route-aware HTML handler serves SSR HTML, unique canonicals/titles, 301 redirects, and real 404 statuses without homepage canonical', async () => {
-  await withTestServer({ enableRouteHtml: true }, async (baseUrl) => {
+  await withTestServer({ enableRouteHtml: true, trustProxy: true }, async (baseUrl) => {
     // 1. Indexable routes return 200 with route-specific title, canonical, JSON-LD, and SSR <h1>
     const routeExpectations = [
       {
         path: '/',
         title: 'Skyars — Software, IoT &amp; Applied AI Engineering',
-        canonical: 'https://skyars.in/',
+        canonical: 'https://skyars.com/',
         headingSnippet: 'Software, connected hardware,',
       },
       {
         path: '/services',
         title: 'Services &amp; Capabilities — Skyars Engineering',
-        canonical: 'https://skyars.in/services',
+        canonical: 'https://skyars.com/services',
         headingSnippet: 'Practical engineering across',
       },
       {
         path: '/about',
         title: 'About &amp; Engineering Process — Skyars',
-        canonical: 'https://skyars.in/about',
+        canonical: 'https://skyars.com/about',
         headingSnippet: 'Rooted in Bhavnagar.',
       },
       {
         path: '/careers',
         title: 'Careers &amp; Engineering Internships — Skyars',
-        canonical: 'https://skyars.in/careers',
+        canonical: 'https://skyars.com/careers',
         headingSnippet: 'Early-career engineering',
       },
       {
         path: '/contact',
         title: 'Start a Project Conversation — Skyars',
-        canonical: 'https://skyars.in/contact',
+        canonical: 'https://skyars.com/contact',
         headingSnippet: 'Tell us what you are',
       },
       {
         path: '/privacy',
         title: 'Privacy &amp; Data Handling — Skyars',
-        canonical: 'https://skyars.in/privacy',
+        canonical: 'https://skyars.com/privacy',
         headingSnippet: 'Transparent data handling for',
       },
     ];
@@ -309,6 +309,35 @@ test('Route-aware HTML handler serves SSR HTML, unique canonicals/titles, 301 re
         `Missing @graph JSON-LD structured data on ${item.path}`
       );
     }
+
+    // Legacy .in and www hosts permanently redirect to the primary .com host, preserving path and query.
+    const legacyHostResponse = await fetch(`${baseUrl}/services`, {
+      headers: { 'x-forwarded-host': 'skyars.in' },
+      redirect: 'manual',
+    });
+    assert.equal(legacyHostResponse.status, 301);
+    assert.equal(legacyHostResponse.headers.get('location'), 'https://skyars.com/services');
+
+    const wwwResponse = await fetch(`${baseUrl}/contact?source=www`, {
+      headers: { 'x-forwarded-host': 'www.skyars.com' },
+      redirect: 'manual',
+    });
+    assert.equal(wwwResponse.status, 301);
+    assert.equal(wwwResponse.headers.get('location'), 'https://skyars.com/contact?source=www');
+
+    // The primary sitemap and its robots.txt declaration must be publicly served.
+    const sitemapResponse = await fetch(`${baseUrl}/sitemap.xml`);
+    const robotsResponse = await fetch(`${baseUrl}/robots.txt`);
+    assert.equal(sitemapResponse.status, 200);
+    assert.equal(robotsResponse.status, 200);
+    const [sitemap, robots] = await Promise.all([
+      sitemapResponse.text(),
+      robotsResponse.text(),
+    ]);
+    assert.ok(sitemap.includes('<loc>https://skyars.com/</loc>'));
+    assert.equal(sitemap.includes('https://skyars.in/'), false);
+    assert.ok(robots.includes('Sitemap: https://skyars.com/sitemap.xml'));
+    assert.equal(robots.includes('skyars.in/sitemap'), false);
 
     // 2. Legacy /process route returns 301 redirect to /about#process
     const processRedirect = await fetch(`${baseUrl}/process`, { redirect: 'manual' });

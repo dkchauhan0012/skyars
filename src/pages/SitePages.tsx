@@ -344,7 +344,7 @@ const PRIVACY_SECTIONS = [
   {
     code: '04',
     title: 'Cookies, Trackers & Third-Party Requests',
-    body: 'Skyars does not run advertising networks, behavioral tracking pixels, third-party analytics scripts, or marketing cookies on skyars.in. Your browser makes standard web requests to load typography from Google Fonts (fonts.googleapis.com and fonts.gstatic.com).',
+    body: 'Skyars does not run advertising networks, behavioral tracking pixels, third-party analytics scripts, or marketing cookies on skyars.com. Your browser makes standard web requests to load typography from Google Fonts (fonts.googleapis.com and fonts.gstatic.com).',
   },
   {
     code: '05',
