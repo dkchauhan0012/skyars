@@ -69,7 +69,7 @@ export const SITE_META = {
   tagline: 'We Build Beyond the Bars',
   domain: 'skyars.com',
   baseUrl: 'https://skyars.com',
-  email: 'info@skyars.in',
+  email: 'info@skyars.com',
   location: 'Bhavnagar, Gujarat, India',
   heroHeadline: 'Software, connected hardware, and workflow systems built around your business.',
   heroSubheadline:

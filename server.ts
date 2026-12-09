@@ -116,7 +116,7 @@ export function registerHtmlRouteHandler(
  * Creates the Skyars Express application.
  * Note: `inquiries` and `applications` are transient in-memory runtime validation buffers
  * (capped at 500 entries) and are not a durable database. Durable lead delivery is handled
- * via `CONTACT_WEBHOOK_URL` or client-side `mailto:info@skyars.in` handoff.
+ * via `CONTACT_WEBHOOK_URL` or client-side `mailto:info@skyars.com` handoff.
  */
 export function createApp(options: ServerOptions = {}): {
   app: Express;
@@ -218,7 +218,7 @@ export function createApp(options: ServerOptions = {}): {
     }
     if (current.count >= rateLimitMax) {
       res.status(429).json({
-        error: 'Too many submissions from this address. Please wait a minute or email info@skyars.in directly.',
+        error: 'Too many submissions from this address. Please wait a minute or email info@skyars.com directly.',
       });
       return false;
     }
@@ -292,7 +292,7 @@ export function createApp(options: ServerOptions = {}): {
     if (dupCheck.duplicate) {
       res.status(409).json({
         error:
-          'This exact project inquiry was just submitted moments ago. You can use the prepared email link below to contact info@skyars.in directly.',
+          'This exact project inquiry was just submitted moments ago. You can use the prepared email link below to contact info@skyars.com directly.',
         duplicate: true,
         mailtoUrl: dupCheck.mailtoUrl ?? mailtoUrl,
       });
@@ -317,7 +317,7 @@ export function createApp(options: ServerOptions = {}): {
         if (!webhookResponse.ok) {
           res.status(502).json({
             error:
-              'Our notification relay could not complete delivery right now. Please send your inquiry directly to info@skyars.in using the prepared email link.',
+              'Our notification relay could not complete delivery right now. Please send your inquiry directly to info@skyars.com using the prepared email link.',
             mailtoUrl,
           });
           return;
@@ -326,7 +326,7 @@ export function createApp(options: ServerOptions = {}): {
       } catch {
         res.status(502).json({
           error:
-            'Unable to reach the configured notification relay. Please use the prepared email link to contact info@skyars.in directly.',
+            'Unable to reach the configured notification relay. Please use the prepared email link to contact info@skyars.com directly.',
           mailtoUrl,
         });
         return;
@@ -354,7 +354,7 @@ export function createApp(options: ServerOptions = {}): {
       message:
         deliveryMode === 'webhook'
           ? 'Your project inquiry has been forwarded to the Skyars engineering team.'
-          : 'Your project details have been validated and formatted. Because no automated email relay is configured on this environment, please click "Open in Email Client" below to send your message directly to info@skyars.in.',
+          : 'Your project details have been validated and formatted. Because no automated email relay is configured on this environment, please click "Open in Email Client" below to send your message directly to info@skyars.com.',
     });
   });
 
@@ -396,7 +396,7 @@ export function createApp(options: ServerOptions = {}): {
     if (dupCheck.duplicate) {
       res.status(409).json({
         error:
-          'This exact application was just submitted moments ago. You can use the prepared email link below to send your application to info@skyars.in.',
+          'This exact application was just submitted moments ago. You can use the prepared email link below to send your application to info@skyars.com.',
         duplicate: true,
         mailtoUrl: dupCheck.mailtoUrl ?? mailtoUrl,
       });
@@ -421,7 +421,7 @@ export function createApp(options: ServerOptions = {}): {
         if (!webhookResponse.ok) {
           res.status(502).json({
             error:
-              'Our application relay could not complete delivery right now. Please send your application directly to info@skyars.in using the prepared email link.',
+              'Our application relay could not complete delivery right now. Please send your application directly to info@skyars.com using the prepared email link.',
             mailtoUrl,
           });
           return;
@@ -430,7 +430,7 @@ export function createApp(options: ServerOptions = {}): {
       } catch {
         res.status(502).json({
           error:
-            'Unable to reach the configured application relay. Please use the prepared email link to contact info@skyars.in directly.',
+            'Unable to reach the configured application relay. Please use the prepared email link to contact info@skyars.com directly.',
           mailtoUrl,
         });
         return;
@@ -458,7 +458,7 @@ export function createApp(options: ServerOptions = {}): {
       message:
         deliveryMode === 'webhook'
           ? 'Your application has been forwarded to the Skyars team.'
-          : 'Your application details have been validated and formatted. To complete submission, please click "Send Application via Email" below to email info@skyars.in directly.',
+          : 'Your application details have been validated and formatted. To complete submission, please click "Send Application via Email" below to email info@skyars.com directly.',
     });
   });
 

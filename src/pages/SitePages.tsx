@@ -334,7 +334,7 @@ const PRIVACY_SECTIONS = [
   {
     code: '02',
     title: 'How Submissions Are Processed & Delivered',
-    body: 'Form submissions are validated in your browser and by our Node.js server (/api/inquiries and /api/applications). When an external notification relay (CONTACT_WEBHOOK_URL) is configured in production, the server forwards your validated submission over HTTPS to the Skyars team. When no external webhook is configured, the server returns a pre-formatted mailto:info@skyars.in link so you can complete delivery directly through your own email client.',
+    body: 'Form submissions are validated in your browser and by our Node.js server (/api/inquiries and /api/applications). When an external notification relay (CONTACT_WEBHOOK_URL) is configured in production, the server forwards your validated submission over HTTPS to the Skyars team. When no external webhook is configured, the server returns a pre-formatted mailto:info@skyars.com link so you can complete delivery directly through your own email client.',
   },
   {
     code: '03',
@@ -349,7 +349,7 @@ const PRIVACY_SECTIONS = [
   {
     code: '05',
     title: 'Inbox Retention & Data Requests',
-    body: 'Inquiries and applications delivered to info@skyars.in or an owner-configured webhook are reviewed by the Skyars team in Bhavnagar, Gujarat for project scoping or candidate evaluation. Specific long-term archive retention schedules are governed by the studio owner’s email and operational records policy (Owner Confirmation Required for formal legal retention periods). You may request access, correction, or deletion of any message you have sent us by emailing info@skyars.in.',
+    body: 'Inquiries and applications delivered to info@skyars.com or an owner-configured webhook are reviewed by the Skyars team in Bhavnagar, Gujarat for project scoping or candidate evaluation. Specific long-term archive retention schedules are governed by the studio owner’s email and operational records policy (Owner Confirmation Required for formal legal retention periods). You may request access, correction, or deletion of any message you have sent us by emailing info@skyars.com.',
   },
 ] as const;
 

@@ -154,7 +154,7 @@ export function validateCareerApplication(
 
 export function buildProjectInquiryMailto(
   input: ProjectInquiryInput,
-  recipientEmail = 'info@skyars.in'
+  recipientEmail = 'info@skyars.com'
 ): string {
   const subject = `[Project Inquiry] ${input.serviceArea || 'Software / IoT'} — ${
     input.organization?.trim() ? `${input.name.trim()} (${input.organization.trim()})` : input.name.trim()
@@ -183,7 +183,7 @@ export function buildProjectInquiryMailto(
 
 export function buildCareerApplicationMailto(
   input: CareerApplicationInput,
-  recipientEmail = 'info@skyars.in'
+  recipientEmail = 'info@skyars.com'
 ): string {
   const subject = `[Career / Internship Inquiry] ${input.roleTitle.trim()} — ${input.fullName.trim()}`;
 

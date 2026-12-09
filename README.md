@@ -18,7 +18,7 @@ Public website for **Skyars** (`skyars.com`) — a software, connected hardware 
 
 Forms are validated both client-side and server-side (`POST /api/inquiries` and `POST /api/applications`):
 - **With `CONTACT_WEBHOOK_URL` configured**: The server forwards validated inquiries and applications to the configured HTTPS webhook endpoint and returns `deliveryMode: "webhook"`. If the webhook fails or is unreachable, the server returns HTTP `502` so the UI never displays a false delivery confirmation.
-- **Without `CONTACT_WEBHOOK_URL` configured**: The server validates the payload and returns `deliveryMode: "mailto-required"` along with a pre-formatted `mailto:info@skyars.in` URL, prompting the visitor to complete delivery in their email client.
+- **Without `CONTACT_WEBHOOK_URL` configured**: The server validates the payload and returns `deliveryMode: "mailto-required"` along with a pre-formatted `mailto:info@skyars.com` URL, prompting the visitor to complete delivery in their email client.
 - **Transient Server State**: In-memory arrays (`inquiries` and `applications`) are transient runtime validation buffers (capped at 500 records) and are not a persistent database. See `/privacy` for full visitor data-handling disclosures.
 
 ## Scripts

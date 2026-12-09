@@ -112,7 +112,7 @@ test('buildProjectInquiryMailto and buildCareerApplicationMailto include all sub
     projectSummary: 'Need a dispatch portal and driver companion app.',
   });
 
-  assert.ok(inquiryMailto.startsWith('mailto:info@skyars.in?subject='));
+  assert.ok(inquiryMailto.startsWith('mailto:info@skyars.com?subject='));
   assert.ok(decodeURIComponent(inquiryMailto).includes('Mehta Logistics'));
   assert.ok(decodeURIComponent(inquiryMailto).includes('karan@mehtalogistics.in'));
 
@@ -124,7 +124,7 @@ test('buildProjectInquiryMailto and buildCareerApplicationMailto include all sub
     experienceNote: 'Built FastAPI document OCR pipeline.',
   });
 
-  assert.ok(careerMailto.startsWith('mailto:info@skyars.in?subject='));
+  assert.ok(careerMailto.startsWith('mailto:info@skyars.com?subject='));
   assert.ok(decodeURIComponent(careerMailto).includes('https://github.com/priyagohil'));
 });
 
@@ -431,7 +431,7 @@ test('Production SVG assets, three-color tokens (#050507, #8B5CF6, #7386D4), sit
   assert.ok(llmsTxt.includes('# Skyars'));
   assert.ok(llmsTxt.includes('https://skyars.com/services'));
   assert.ok(llmsTxt.includes('https://skyars.com/privacy'));
-  assert.ok(llmsTxt.includes('info@skyars.in'));
+  assert.ok(llmsTxt.includes('info@skyars.com'));
 
   // Verify public/og-card.png exists, has a genuine PNG signature, and measures 1200x630
   const ogPngBuf = fs.readFileSync(path.join(rootDir, 'public/og-card.png'));
@@ -463,7 +463,7 @@ test('Production SVG assets, three-color tokens (#050507, #8B5CF6, #7386D4), sit
   assert.ok(jsonLdMatch, 'index.html must include application/ld+json script');
   const parsedJsonLd = JSON.parse(jsonLdMatch[1]);
   assert.equal(parsedJsonLd.name, 'Skyars');
-  assert.equal(parsedJsonLd.email, 'info@skyars.in');
+  assert.equal(parsedJsonLd.email, 'info@skyars.com');
 
   // Ensure no internal .md prompt files remain inside public/
   const checkNoMarkdownInDir = (dir: string) => {

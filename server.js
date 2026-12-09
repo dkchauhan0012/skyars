@@ -1198,7 +1198,7 @@ var SITE_META = {
   tagline: "We Build Beyond the Bars",
   domain: "skyars.com",
   baseUrl: "https://skyars.com",
-  email: "info@skyars.in",
+  email: "info@skyars.com",
   location: "Bhavnagar, Gujarat, India",
   heroHeadline: "Software, connected hardware, and workflow systems built around your business.",
   heroSubheadline: "Skyars partners with founders and operating teams to design, build, and maintain reliable web and mobile applications, connected IoT devices, and practical AI-assisted workflows."
@@ -3575,7 +3575,7 @@ function validateCareerApplication(input) {
     firstInvalidField
   };
 }
-function buildProjectInquiryMailto(input, recipientEmail = "info@skyars.in") {
+function buildProjectInquiryMailto(input, recipientEmail = "info@skyars.com") {
   const subject = `[Project Inquiry] ${input.serviceArea || "Software / IoT"} \u2014 ${input.organization?.trim() ? `${input.name.trim()} (${input.organization.trim()})` : input.name.trim()}`;
   const bodyLines = [
     "Hello Skyars team,",
@@ -3596,7 +3596,7 @@ function buildProjectInquiryMailto(input, recipientEmail = "info@skyars.in") {
     bodyLines.join("\n")
   )}`;
 }
-function buildCareerApplicationMailto(input, recipientEmail = "info@skyars.in") {
+function buildCareerApplicationMailto(input, recipientEmail = "info@skyars.com") {
   const subject = `[Career / Internship Inquiry] ${input.roleTitle.trim()} \u2014 ${input.fullName.trim()}`;
   const bodyLines = [
     "Hello Skyars team,",
@@ -5051,7 +5051,7 @@ var PRIVACY_SECTIONS = [
   {
     code: "02",
     title: "How Submissions Are Processed & Delivered",
-    body: "Form submissions are validated in your browser and by our Node.js server (/api/inquiries and /api/applications). When an external notification relay (CONTACT_WEBHOOK_URL) is configured in production, the server forwards your validated submission over HTTPS to the Skyars team. When no external webhook is configured, the server returns a pre-formatted mailto:info@skyars.in link so you can complete delivery directly through your own email client."
+    body: "Form submissions are validated in your browser and by our Node.js server (/api/inquiries and /api/applications). When an external notification relay (CONTACT_WEBHOOK_URL) is configured in production, the server forwards your validated submission over HTTPS to the Skyars team. When no external webhook is configured, the server returns a pre-formatted mailto:info@skyars.com link so you can complete delivery directly through your own email client."
   },
   {
     code: "03",
@@ -5066,7 +5066,7 @@ var PRIVACY_SECTIONS = [
   {
     code: "05",
     title: "Inbox Retention & Data Requests",
-    body: "Inquiries and applications delivered to info@skyars.in or an owner-configured webhook are reviewed by the Skyars team in Bhavnagar, Gujarat for project scoping or candidate evaluation. Specific long-term archive retention schedules are governed by the studio owner\u2019s email and operational records policy (Owner Confirmation Required for formal legal retention periods). You may request access, correction, or deletion of any message you have sent us by emailing info@skyars.in."
+    body: "Inquiries and applications delivered to info@skyars.com or an owner-configured webhook are reviewed by the Skyars team in Bhavnagar, Gujarat for project scoping or candidate evaluation. Specific long-term archive retention schedules are governed by the studio owner\u2019s email and operational records policy (Owner Confirmation Required for formal legal retention periods). You may request access, correction, or deletion of any message you have sent us by emailing info@skyars.com."
   }
 ];
 var PrivacyPage = () => {
@@ -5330,7 +5330,7 @@ function createApp(options = {}) {
     }
     if (current.count >= rateLimitMax) {
       res.status(429).json({
-        error: "Too many submissions from this address. Please wait a minute or email info@skyars.in directly."
+        error: "Too many submissions from this address. Please wait a minute or email info@skyars.com directly."
       });
       return false;
     }
@@ -5390,7 +5390,7 @@ function createApp(options = {}) {
     const dupCheck = isDuplicateSubmission(fingerprint);
     if (dupCheck.duplicate) {
       res.status(409).json({
-        error: "This exact project inquiry was just submitted moments ago. You can use the prepared email link below to contact info@skyars.in directly.",
+        error: "This exact project inquiry was just submitted moments ago. You can use the prepared email link below to contact info@skyars.com directly.",
         duplicate: true,
         mailtoUrl: dupCheck.mailtoUrl ?? mailtoUrl
       });
@@ -5412,7 +5412,7 @@ function createApp(options = {}) {
         });
         if (!webhookResponse.ok) {
           res.status(502).json({
-            error: "Our notification relay could not complete delivery right now. Please send your inquiry directly to info@skyars.in using the prepared email link.",
+            error: "Our notification relay could not complete delivery right now. Please send your inquiry directly to info@skyars.com using the prepared email link.",
             mailtoUrl
           });
           return;
@@ -5420,7 +5420,7 @@ function createApp(options = {}) {
         deliveryMode = "webhook";
       } catch {
         res.status(502).json({
-          error: "Unable to reach the configured notification relay. Please use the prepared email link to contact info@skyars.in directly.",
+          error: "Unable to reach the configured notification relay. Please use the prepared email link to contact info@skyars.com directly.",
           mailtoUrl
         });
         return;
@@ -5442,7 +5442,7 @@ function createApp(options = {}) {
       inquiryId: record.id,
       deliveryMode,
       mailtoUrl,
-      message: deliveryMode === "webhook" ? "Your project inquiry has been forwarded to the Skyars engineering team." : 'Your project details have been validated and formatted. Because no automated email relay is configured on this environment, please click "Open in Email Client" below to send your message directly to info@skyars.in.'
+      message: deliveryMode === "webhook" ? "Your project inquiry has been forwarded to the Skyars engineering team." : 'Your project details have been validated and formatted. Because no automated email relay is configured on this environment, please click "Open in Email Client" below to send your message directly to info@skyars.com.'
     });
   });
   app.post("/api/applications", async (req, res) => {
@@ -5475,7 +5475,7 @@ function createApp(options = {}) {
     const dupCheck = isDuplicateSubmission(fingerprint);
     if (dupCheck.duplicate) {
       res.status(409).json({
-        error: "This exact application was just submitted moments ago. You can use the prepared email link below to send your application to info@skyars.in.",
+        error: "This exact application was just submitted moments ago. You can use the prepared email link below to send your application to info@skyars.com.",
         duplicate: true,
         mailtoUrl: dupCheck.mailtoUrl ?? mailtoUrl
       });
@@ -5497,7 +5497,7 @@ function createApp(options = {}) {
         });
         if (!webhookResponse.ok) {
           res.status(502).json({
-            error: "Our application relay could not complete delivery right now. Please send your application directly to info@skyars.in using the prepared email link.",
+            error: "Our application relay could not complete delivery right now. Please send your application directly to info@skyars.com using the prepared email link.",
             mailtoUrl
           });
           return;
@@ -5505,7 +5505,7 @@ function createApp(options = {}) {
         deliveryMode = "webhook";
       } catch {
         res.status(502).json({
-          error: "Unable to reach the configured application relay. Please use the prepared email link to contact info@skyars.in directly.",
+          error: "Unable to reach the configured application relay. Please use the prepared email link to contact info@skyars.com directly.",
           mailtoUrl
         });
         return;
@@ -5527,7 +5527,7 @@ function createApp(options = {}) {
       applicationId: record.id,
       deliveryMode,
       mailtoUrl,
-      message: deliveryMode === "webhook" ? "Your application has been forwarded to the Skyars team." : 'Your application details have been validated and formatted. To complete submission, please click "Send Application via Email" below to email info@skyars.in directly.'
+      message: deliveryMode === "webhook" ? "Your application has been forwarded to the Skyars team." : 'Your application details have been validated and formatted. To complete submission, please click "Send Application via Email" below to email info@skyars.com directly.'
     });
   });
   app.all("/api/*", (_req, res) => {

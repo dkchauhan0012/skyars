@@ -71,7 +71,7 @@ AI engines and search algorithms cross-check on-site claims against independent 
 - **Tagline**: `We Build Beyond the Bars`
 - **Location**: `Bhavnagar, Gujarat, India`
 - **Website**: `https://skyars.com`
-- **Email**: `info@skyars.in`
+- **Email**: `info@skyars.com`
 
 1. **Google Business Profile (GBP) — Eligibility Verification Required**:
    - **Owner Action**: Verify whether Skyars operates a staffed physical office in Bhavnagar that receives clients in person or qualifies as a verified service-area business under Google Business Profile guidelines. If eligible, claim/verify the profile with primary category **Software Company**. Only upgrade on-site Schema from `Organization` to `ProfessionalService` / `LocalBusiness` after a verified street address and telephone number are published on-site.

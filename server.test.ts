@@ -94,7 +94,7 @@ test('POST /api/inquiries records valid inquiry and returns honest mailto-requir
     };
     assert.equal(data.status, 'validated');
     assert.equal(data.deliveryMode, 'mailto-required');
-    assert.ok(data.mailtoUrl.startsWith('mailto:info@skyars.in'));
+    assert.ok(data.mailtoUrl.startsWith('mailto:info@skyars.com'));
     assert.equal(ctx.inquiries.length, 1);
     assert.equal(ctx.inquiries[0].payload.organization, 'Desai Industries');
   });
@@ -166,8 +166,8 @@ test('POST /api/applications validates URL and returns 502 if configured webhook
 
       assert.equal(response.status, 502);
       const data = (await response.json()) as { error: string; mailtoUrl: string };
-      assert.ok(data.error.includes('info@skyars.in'));
-      assert.ok(data.mailtoUrl.startsWith('mailto:info@skyars.in'));
+      assert.ok(data.error.includes('info@skyars.com'));
+      assert.ok(data.mailtoUrl.startsWith('mailto:info@skyars.com'));
       assert.equal(ctx.applications.length, 0);
     }
   );
@@ -197,7 +197,7 @@ test('Duplicate submission guard returns 409 for identical rapid submissions whi
     assert.equal(r2.status, 409);
     const dupBody = (await r2.json()) as { duplicate: boolean; mailtoUrl: string };
     assert.equal(dupBody.duplicate, true);
-    assert.ok(dupBody.mailtoUrl.startsWith('mailto:info@skyars.in'));
+    assert.ok(dupBody.mailtoUrl.startsWith('mailto:info@skyars.com'));
     assert.equal(ctx.inquiries.length, 1);
   });
 });

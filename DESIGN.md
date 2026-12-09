@@ -15,7 +15,7 @@ The website is architected as a production-grade multi-page application with fiv
 | `/services` | `ServicesPage` | Dedicated technical capabilities page detailing all 4 core disciplines, architectural layers, primary technical stacks, deliverables, typical engagement scope, and pre-scoped `/contact?service=...` links. |
 | `/about` | `AboutPage` | Company story, Studio Profile (`skyars.com`), Engineering Principles (`01`–`03`), and the 4-step Delivery Process (`#process`, also reachable via `/process`). |
 | `/careers` | `CareersPage` | Early-career engineering & practical internships in Bhavnagar with discipline filter bar (`All`, `Software`, `Hardware & IoT`, `AI & Automation`), `?track=` pre-selection, and the `/api/applications` submission flow. |
-| `/contact` | `ContactPage` | Direct contact details (`info@skyars.in` + clipboard copy), Bhavnagar location, and the `/api/inquiries` project inquiry form with `?service=` query parameter pre-selection. |
+| `/contact` | `ContactPage` | Direct contact details (`info@skyars.com` + clipboard copy), Bhavnagar location, and the `/api/inquiries` project inquiry form with `?service=` query parameter pre-selection. |
 | `/404` | `NotFoundPage` | Designed 404 route (`noindex, nofollow`) with recovery links to `/`, `/services`, `/about`, `/careers`, and `/contact`. |
 
 *Note on `/work`*: Omitted from primary navigation in accordance with strict truthfulness guidelines (no fabricated portfolio entries, client logos, or unverified metrics).
