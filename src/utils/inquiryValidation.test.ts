@@ -416,12 +416,33 @@ test('Production SVG assets, three-color tokens (#050507, #8B5CF6, #7386D4), sit
   for (const routePath of sitemapPaths) {
     const canonicalUrl = `https://skyars.com${routePath}`;
     assert.ok(sitemapXml.includes(`<loc>${canonicalUrl}</loc>`), `sitemap.xml must include ${canonicalUrl}`);
+    assert.equal(
+      resolveRouteLocation(routePath).routeKey,
+      routePath,
+      `Sitemap route ${routePath} must exist in the client router`
+    );
   }
   assert.equal(sitemapXml.includes('https://skyars.in/'), false);
   assert.equal(fs.existsSync(path.join(rootDir, 'public/sitemap-skyars-com.xml')), false);
 
+  const vercelConfig = JSON.parse(fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8')) as {
+    rewrites: Array<{ source: string; destination: string }>;
+  };
+  assert.deepEqual(vercelConfig.rewrites, [
+    { source: '/(.*)', destination: '/index.html' },
+  ]);
+
   const robotsTxt = fs.readFileSync(path.join(rootDir, 'public/robots.txt'), 'utf8');
   assert.ok(robotsTxt.includes('Sitemap: https://skyars.com/sitemap.xml'));
+  assert.ok(robotsTxt.includes('Allow: /'));
+  assert.ok(robotsTxt.includes('Disallow: /api/'));
+  for (const routePath of sitemapPaths.filter((routePath) => routePath !== '/')) {
+    assert.equal(
+      robotsTxt.includes(`Disallow: ${routePath}`),
+      false,
+      `robots.txt must not block public route ${routePath}`
+    );
+  }
   assert.equal(robotsTxt.includes('skyars.in/sitemap'), false);
   for (const agent of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'GPTBot']) {
     assert.ok(robotsTxt.includes(`User-agent: ${agent}`), `robots.txt must configure ${agent}`);
