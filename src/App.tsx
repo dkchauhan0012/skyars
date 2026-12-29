@@ -10,6 +10,7 @@ import { Footer } from './components/site/Footer';
 import { NotFoundPage } from './components/site/NotFoundPage';
 import {
   AboutPage,
+  BhavnagarPage,
   CareersPage,
   ContactPage,
   HomePage,
@@ -42,6 +43,8 @@ const RouteViewport: React.FC = () => {
         return <ContactPage />;
       case '/privacy':
         return <PrivacyPage />;
+      case '/software-company-in-bhavnagar':
+        return <BhavnagarPage />;
       case '/404':
       default:
         return <NotFoundPage />;
