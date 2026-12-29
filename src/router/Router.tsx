@@ -40,6 +40,7 @@ const KNOWN_ROUTES: readonly AppRoutePath[] = [
   '/careers',
   '/contact',
   '/privacy',
+  '/software-company-in-bhavnagar',
 ];
 
 const LEGACY_HASH_TO_ROUTE: Record<string, { pathname: AppRoutePath; hash: string }> = {
@@ -49,6 +50,7 @@ const LEGACY_HASH_TO_ROUTE: Record<string, { pathname: AppRoutePath; hash: strin
   '#careers': { pathname: '/careers', hash: '' },
   '#contact': { pathname: '/contact', hash: '' },
   '#privacy': { pathname: '/privacy', hash: '' },
+  '#bhavnagar': { pathname: '/software-company-in-bhavnagar', hash: '' },
 };
 
 /**
@@ -159,6 +161,7 @@ export function applyDocumentMetadata(meta: PageMetaConfig, routeKey: ResolvedRo
     setMetaContent('meta[property="og:url"]', 'property', 'og:url', routeMeta.canonicalUrl);
     if (!canonicalEl) {
       canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
       canonicalEl.setAttribute('rel', 'canonical');
       document.head.appendChild(canonicalEl);
     }

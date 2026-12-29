@@ -1,6 +1,13 @@
 export type SectionId = 'home' | 'services' | 'process' | 'about' | 'careers' | 'contact';
 
-export type AppRoutePath = '/' | '/services' | '/about' | '/careers' | '/contact' | '/privacy';
+export type AppRoutePath =
+  | '/'
+  | '/services'
+  | '/about'
+  | '/careers'
+  | '/contact'
+  | '/privacy'
+  | '/software-company-in-bhavnagar';
 
 export interface NavItem {
   id: SectionId;
@@ -91,6 +98,14 @@ export const PAGE_METADATA: Record<AppRoutePath | '/404', PageMetaConfig> = {
     description:
       'Skyars builds custom web and mobile software, connected IoT hardware systems, and practical AI automation from Bhavnagar, Gujarat.',
     canonicalUrl: 'https://skyars.com/',
+    robots: 'index, follow',
+  },
+  '/software-company-in-bhavnagar': {
+    path: '/software-company-in-bhavnagar',
+    title: 'Software Company in Bhavnagar, Gujarat — Skyars',
+    description:
+      'Looking for a software company in Bhavnagar? Skyars builds custom web apps, mobile apps, IoT systems, and AI workflow automation for businesses in Bhavnagar, Gujarat.',
+    canonicalUrl: 'https://skyars.com/software-company-in-bhavnagar',
     robots: 'index, follow',
   },
   '/services': {
@@ -295,6 +310,44 @@ export const ENGINEERING_FAQS: readonly FaqItem[] = [
   },
 ] as const;
 
+export const BHAVNAGAR_FAQS: readonly FaqItem[] = [
+  {
+    id: 'faq-bhavnagar-location',
+    category: 'scoping',
+    question: 'Where is Skyars located in Bhavnagar?',
+    answer:
+      'Skyars is based in Bhavnagar, Gujarat, India. We work with clients in Bhavnagar and across Saurashtra and Gujarat, and remotely with teams elsewhere in India and abroad. You can reach the team at info@skyars.com to set up a meeting.',
+  },
+  {
+    id: 'faq-bhavnagar-cost',
+    category: 'scoping',
+    question: 'How much does a software project cost in Bhavnagar?',
+    answer:
+      'Cost depends on scope. After an initial scoping discussion we send a written scope, milestone plan, and clear estimate for your project. Engagements usually start as a focused prototype, a full product build, or an ongoing engineering partnership.',
+  },
+  {
+    id: 'faq-bhavnagar-timeline',
+    category: 'scoping',
+    question: 'How long does it take to build a web or mobile app?',
+    answer:
+      'A small MVP usually takes four to eight weeks. Larger products run in milestones over several months. You see working builds on a staging link after every milestone, so progress is visible from the first weeks.',
+  },
+  {
+    id: 'faq-bhavnagar-software-hardware',
+    category: 'architecture',
+    question: 'Can Skyars build both the software and the connected hardware?',
+    answer:
+      'Yes. Our team in Bhavnagar builds microcontroller firmware (such as ESP32 and STM32), sensor telemetry, backend APIs, and the web or mobile dashboards together under one roof, so the hardware-to-cloud integration is tested end to end.',
+  },
+  {
+    id: 'faq-bhavnagar-ownership',
+    category: 'ownership',
+    question: 'Who owns the source code after delivery?',
+    answer:
+      'You do. Every engagement includes clean Git repository handover, environment configuration guides, and operational runbooks. Your application code, firmware, and documentation remain yours with no vendor lock-in.',
+  },
+] as const;
+
 export const ENGINEERING_PRINCIPLES: readonly EngineeringPrinciple[] = [
   {
     code: '01',
@@ -335,7 +388,7 @@ export const PROCESS_STEPS: readonly ProcessStep[] = [
     stepNumber: '03',
     title: 'Iterative Engineering',
     summary:
-      'We build in structured milestones with regular working demos on a staging environment. You see real software progress and can provide direct feedback throughout.',
+      'We build in structured milestones with regular working demos on a staging environment. You see real software progress and can give direct feedback throughout.',
     outcome: 'Tested application code, automated checks, and staging deployments.',
   },
   {
@@ -417,4 +470,3 @@ export const TIMELINE_OPTIONS = [
   'Starting within 2–4 weeks',
   'Immediate priority',
 ] as const;
-

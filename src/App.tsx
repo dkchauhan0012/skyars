@@ -16,6 +16,7 @@ import {
   PrivacyPage,
   ServicesPage,
 } from './pages/SitePages';
+import { BhavnagarPage } from './pages/BhavnagarPage';
 import { RouterProvider, useRouter, type InitialRouterUrl } from './router/Router';
 import { EASE_OUT_EXPO } from './motion/variants';
 
@@ -42,6 +43,8 @@ const RouteViewport: React.FC = () => {
         return <ContactPage />;
       case '/privacy':
         return <PrivacyPage />;
+      case '/software-company-in-bhavnagar':
+        return <BhavnagarPage />;
       case '/404':
       default:
         return <NotFoundPage />;

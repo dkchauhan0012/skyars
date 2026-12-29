@@ -12,6 +12,7 @@
 
 ## Canonical Pages
 - [Home](https://skyars.com/): Overview of Skyars engineering capabilities across web/mobile software, connected IoT hardware, and workflow automation.
+- [Software Company in Bhavnagar](https://skyars.com/software-company-in-bhavnagar): Location page for businesses searching for a software company in Bhavnagar, Gujarat, with services, industries served, and FAQs.
 - [Services & Capabilities](https://skyars.com/services): Detailed deliverables, technology stacks, starting requirements, operational safeguards, and FAQs for Skyars' four core engineering disciplines.
 - [About & Engineering Process](https://skyars.com/about): Studio profile in Bhavnagar, core engineering principles, and the four-step delivery process (`https://skyars.com/about#process`).
 - [Careers & Internships](https://skyars.com/careers): Ongoing early-career engineering and practical internship application tracks in Bhavnagar across Full-Stack Web, Cross-Platform Mobile, IoT & Embedded Systems, and Python Automation.

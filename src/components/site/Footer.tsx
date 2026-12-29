@@ -74,6 +74,19 @@ export const Footer: React.FC = () => {
               })}
               <li>
                 <RouteLink
+                  href="/software-company-in-bhavnagar"
+                  aria-current={routeKey === '/software-company-in-bhavnagar' ? 'page' : undefined}
+                  className={`transition-colors duration-150 ${
+                    routeKey === '/software-company-in-bhavnagar'
+                      ? 'text-[var(--color-aether-iris-bright)] font-medium'
+                      : 'text-[var(--color-muted)] hover:text-[var(--color-text)]'
+                  }`}
+                >
+                  Software Company in Bhavnagar
+                </RouteLink>
+              </li>
+              <li>
+                <RouteLink
                   href="/about#process"
                   className="text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors duration-150"
                 >
