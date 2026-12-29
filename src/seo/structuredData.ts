@@ -1,4 +1,5 @@
 import {
+  BHAVNAGAR_FAQS,
   NAV_ITEMS,
   SERVICES,
   SITE_META,
@@ -120,7 +121,9 @@ export function buildRouteStructuredData(routeKey: StructuredRouteKey, meta: Pag
       ? navMatch.label
       : routeKey === '/privacy'
         ? 'Privacy & Data Handling'
-        : meta.title;
+        : routeKey === '/software-company-in-bhavnagar'
+          ? 'Software Company in Bhavnagar'
+          : meta.title;
     webpageNode.breadcrumb = { '@id': breadcrumbId };
     graph.push({
       '@type': 'BreadcrumbList',
@@ -165,6 +168,52 @@ export function buildRouteStructuredData(routeKey: StructuredRouteKey, meta: Pag
         },
       });
     }
+  }
+
+  // Local business + FAQ entities for the Bhavnagar location landing page
+  if (routeKey === '/software-company-in-bhavnagar') {
+    graph.push({
+      '@type': 'ProfessionalService',
+      '@id': `${meta.canonicalUrl}#localbusiness`,
+      name: SITE_META.brandName,
+      description:
+        'Skyars is a software company in Bhavnagar, Gujarat, India. We build custom web applications, mobile apps, connected IoT systems, and AI workflow automation for local businesses.',
+      url: meta.canonicalUrl,
+      email: SITE_META.email,
+      image: `${SITE_META.baseUrl}/og-card.png`,
+      parentOrganization: { '@id': ORG_ID },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Bhavnagar',
+        addressRegion: 'Gujarat',
+        addressCountry: 'IN',
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Bhavnagar' },
+        { '@type': 'AdministrativeArea', name: 'Gujarat, India' },
+        { '@type': 'Country', name: 'India' },
+      ],
+      knowsAbout: [
+        'Software development in Bhavnagar',
+        'Web application development',
+        'Mobile app development',
+        'IoT and embedded systems',
+        'AI and workflow automation',
+      ],
+    });
+
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${meta.canonicalUrl}#faq`,
+      mainEntity: BHAVNAGAR_FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
   }
 
   return {
