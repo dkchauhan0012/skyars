@@ -10,13 +10,13 @@ import { Footer } from './components/site/Footer';
 import { NotFoundPage } from './components/site/NotFoundPage';
 import {
   AboutPage,
-  BhavnagarPage,
   CareersPage,
   ContactPage,
   HomePage,
   PrivacyPage,
   ServicesPage,
 } from './pages/SitePages';
+import { BhavnagarPage } from './pages/BhavnagarPage';
 import { RouterProvider, useRouter, type InitialRouterUrl } from './router/Router';
 import { EASE_OUT_EXPO } from './motion/variants';
 
